@@ -1,4 +1,4 @@
-import type { field } from "./ModelInterface";
+import type { field, modelOption } from "./ModelInterface";
 
 export interface FeldPopUpOutput {
   userInput: string;
@@ -34,5 +34,5 @@ export interface FeldPopUpInterface {
    *  @example
    *  <
    */
-  dropdownOptions?: string[];
+  dropdownOptions?: modelOption[];
 }

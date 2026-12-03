@@ -33,6 +33,10 @@ export interface contentInterface {
   updatedAt: string;
   fields: contentFieldsInterface;
 }
+export interface modelOption {
+  entryName: string;
+  uuid: string;
+}
 
 export interface contentFieldsInterface {
   [fieldName: string]: LocalizedField;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { field } from "../../interfaces/ModelInterface";
+import type { field, modelOption } from "../../interfaces/ModelInterface";
 import { Button } from "../ui/button";
 import {
   Dialog,
@@ -117,11 +117,11 @@ function FieldPopUp({
               <DropdownMenuContent className="w-full bg-black text-white border-white/20">
                 {dropdownOptions.map((type) => (
                   <DropdownMenuItem
-                    key={type}
-                    onSelect={() => setSelectedType(type)}
-                    className="w-full focus:bg-white focus:text-black "
+                    key={type.uuid}
+                    onSelect={() => setSelectedType(type.uuid)}
+                    className="w-full focus:bg-white focus:text-black"
                   >
-                    {type}
+                    {type.entryName}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>

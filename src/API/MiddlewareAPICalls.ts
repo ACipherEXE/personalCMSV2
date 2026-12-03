@@ -132,15 +132,36 @@ export const getContentEntries = async (): Promise<contentInterface[]> => {
       return result;
     });
 };
-
+export const createContentEntry = async (
+  modelUuid: string,
+  entryName: string,
+): Promise<contentInterface> => {
+  return fetch(`${MIDDLE_API}/entry/create`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      ModelNameUuid: modelUuid,
+      EntryName: entryName,
+    }),
+  })
+    .then((response) => response.json())
+    .then((result) => {
+      // TODO: Add parts to handle response codes to trigger error handling
+      // (This should handle if the error is a name already declared middleware already handles this)
+      return result;
+    });
+};
 /**
  * A API call that gets a specific content entryfrom the database.
  * @returns An array of content models.
  */
 export const getSpecificContentEntry = async (
-  modelUuid: string,
+  entryId: string,
 ): Promise<contentInterface | null> => {
-  return fetch(`${MIDDLE_API}/entry/${modelUuid}`, {
+  return fetch(`${MIDDLE_API}/entry/${entryId}`, {
     method: "GET",
   })
     .then((response) => response.json())

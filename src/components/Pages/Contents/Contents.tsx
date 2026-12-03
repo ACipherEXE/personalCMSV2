@@ -16,6 +16,7 @@ import { Link, useNavigate } from "react-router-dom";
 //   getContentModels,
 // } from "../../../API/superBaseAPICalls";
 import {
+  createContentEntry,
   getContentEntries,
   getContentModels,
 } from "../../../API/MiddlewareAPICalls";
@@ -24,15 +25,17 @@ import { formatDate } from "../../../Functions/DateFixes";
 import { contentPath } from "../../../paths/content-path";
 import FieldPopUp from "../../custom/FieldPopUp";
 import type { FeldPopUpOutput } from "../../../interfaces/FieldPopUpInterface";
-import type { contentInterface } from "../../../interfaces/ModelInterface";
-import { createContent } from "../../../Functions/ContentMakerAndEditor";
+import type {
+  contentInterface,
+  modelOption,
+} from "../../../interfaces/ModelInterface";
 
 const currentPage = 1;
 const totalPages = 4;
 function Contents() {
   const navigate = useNavigate();
 
-  const [modelList, setModelList] = useState<string[]>([]);
+  const [modelList, setModelList] = useState<modelOption[]>([]);
   const [entries, setEntries] = useState<contentInterface[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -41,9 +44,7 @@ function Contents() {
       setIsLoading(true);
       const models = (await getContentModels()) || [];
       const entries = (await getContentEntries()) || [];
-      console.log("models", models);
-      console.log("entries", entries);
-      setModelList(models.map((model) => model.entryName));
+      setModelList(models.map(({ entryName, uuid }) => ({ entryName, uuid })));
       setEntries(entries);
       setIsLoading(false);
     };
@@ -58,9 +59,9 @@ function Contents() {
    */
   async function createNewContent(output: FeldPopUpOutput): Promise<void> {
     console.log("Create content with name:", output);
-    const newContent = await createContent(
-      output.userInput,
+    const newContent = await createContentEntry(
       output.selectedType ?? "",
+      output.userInput,
     );
     console.log("newContent", newContent);
     navigate(`${contentPath.contentEntry}${newContent?.id}`);
