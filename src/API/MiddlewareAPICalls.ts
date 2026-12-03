@@ -20,6 +20,25 @@ export const getContentModels = async (): Promise<modelInterface[]> => {
     });
 };
 
+export const createContentModel = async (
+  modelName: string,
+): Promise<modelInterface[]> => {
+  return fetch(`${MIDDLE_API}/model/create`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      ModelName: modelName,
+    }),
+  })
+    .then((response) => response.json())
+    .then((result) => {
+      return result;
+    });
+};
+
 /**
  * A API call that gets a specific content model from the database.
  * @param modelUuid The modelUuid of the content model to retrieve.

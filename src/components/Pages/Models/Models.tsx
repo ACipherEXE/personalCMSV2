@@ -20,7 +20,10 @@ import { formatDate } from "../../../Functions/DateFixes";
 import { createModel } from "../../../Functions/ModelMakerAndEditor";
 import FieldPopUp from "../../custom/FieldPopUp";
 import type { FeldPopUpOutput } from "../../../interfaces/FieldPopUpInterface";
-import { getContentModels } from "../../../API/MiddlewareAPICalls";
+import {
+  createContentModel,
+  getContentModels,
+} from "../../../API/MiddlewareAPICalls";
 
 const currentPage = 1;
 const totalPages = 4;
@@ -48,8 +51,12 @@ function Models() {
    * @param output - uses the output of FieldPopUp to name the new Model.
    */
   async function createNewModel(output: FeldPopUpOutput): Promise<void> {
-    const newModel = await createModel(output.userInput);
-    navigate(`${modelPath.modelEntry}${newModel?.uuid}`);
+    const newModel = await createContentModel(output.userInput);
+    if (newModel?.uuid) {
+      navigate(`${modelPath.modelEntry}${newModel.uuid}`);
+    } else {
+      console.log("add a handle for error");
+    }
   }
   return (
     <div className="space-y-4">
