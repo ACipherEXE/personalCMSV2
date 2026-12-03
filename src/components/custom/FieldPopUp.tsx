@@ -33,6 +33,7 @@ function FieldPopUp({
   const [userInput, setUserInput] = useState("");
   // The selected input of the user from the drop down. If nothing is selected a error ill occur.
   const [selectedType, setSelectedType] = useState<string | null>(null);
+  const [selectedTypeUuid, setSelectedTypeUuid] = useState<string | null>(null);
   // Is the popup open or closed
   const [open, setOpen] = useState(false);
   // Error state
@@ -41,7 +42,10 @@ function FieldPopUp({
   // Last check before passing the input back.
   const handleSubmit = () => {
     // Validate user input and selected type
-    if (!userInput.trim() || (dropdownOptions.length > 0 && !selectedType)) {
+    if (
+      !userInput.trim() ||
+      (dropdownOptions.length > 0 && !selectedTypeUuid)
+    ) {
       setError(true);
       return;
     }
@@ -52,7 +56,10 @@ function FieldPopUp({
       setError(true);
       return;
     }
-    onSubmit({ userInput, selectedType: selectedType ? selectedType : "" });
+    onSubmit({
+      userInput,
+      selectedType: selectedTypeUuid ? selectedTypeUuid : "",
+    });
     //TODO : CATCH ERRORS WHEN onSubmit fails.
     setOpen(false);
   };
@@ -118,7 +125,10 @@ function FieldPopUp({
                 {dropdownOptions.map((type) => (
                   <DropdownMenuItem
                     key={type.uuid}
-                    onSelect={() => setSelectedType(type.uuid)}
+                    onSelect={() => {
+                      setSelectedType(type.entryName);
+                      setSelectedTypeUuid(type.uuid);
+                    }}
                     className="w-full focus:bg-white focus:text-black"
                   >
                     {type.entryName}

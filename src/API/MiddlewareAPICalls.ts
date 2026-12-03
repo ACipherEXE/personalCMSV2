@@ -1,4 +1,5 @@
 import type {
+  contentFieldsInterface,
   contentInterface,
   modelInterface,
 } from "../interfaces/ModelInterface";
@@ -163,6 +164,26 @@ export const getSpecificContentEntry = async (
 ): Promise<contentInterface | null> => {
   return fetch(`${MIDDLE_API}/entry/${entryId}`, {
     method: "GET",
+  })
+    .then((response) => response.json())
+    .then((result) => {
+      return result;
+    });
+};
+
+export const updateSpecificContentEntry = async (
+  entryId: string,
+  fields: contentFieldsInterface,
+): Promise<contentInterface | null> => {
+  return fetch(`${MIDDLE_API}/entry/${entryId}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      fields,
+    }),
   })
     .then((response) => response.json())
     .then((result) => {

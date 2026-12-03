@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import {
   getSpecificContentEntry,
   getSpecificContentModel,
+  updateSpecificContentEntry,
 } from "../../../API/MiddlewareAPICalls";
 import type {
   contentInterface,
@@ -17,7 +18,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import JSONDisplay from "../../custom/JSONDisplay";
 import ContentDisplay from "../../custom/ContentDisplay";
 import { contentPath } from "../../../paths/content-path";
-import { updateContentFields } from "../../../Functions/ContentMakerAndEditor";
 
 function Content() {
   const { entryId } = useParams();
@@ -73,8 +73,8 @@ function Content() {
             onItemClick={handleSidebarClick}
             buttonText="Publish"
             onButtonClick={() => {
-              if (!entryStructure) return;
-              updateContentFields(entryStructure);
+              if (!entryStructure || !entryId) return;
+              updateSpecificContentEntry(entryId, entryStructure?.fields);
             }}
           />
         )}
