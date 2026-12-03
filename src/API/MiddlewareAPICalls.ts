@@ -22,7 +22,7 @@ export const getContentModels = async (): Promise<modelInterface[]> => {
 
 export const createContentModel = async (
   modelName: string,
-): Promise<modelInterface[]> => {
+): Promise<modelInterface> => {
   return fetch(`${MIDDLE_API}/model/create`, {
     method: "POST",
     headers: {
@@ -35,6 +35,8 @@ export const createContentModel = async (
   })
     .then((response) => response.json())
     .then((result) => {
+      // TODO: Add parts to handle response codes to trigger error handling
+      // (This should handle if the error is a name already declared middleware already handles this)
       return result;
     });
 };
