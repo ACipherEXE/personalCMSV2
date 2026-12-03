@@ -1,4 +1,4 @@
-import type { field } from "../../interfaces/ModelInterface";
+import type { field, modelOption } from "../../interfaces/ModelInterface";
 import { Button } from "../ui/button";
 import {
   Table,
@@ -20,7 +20,7 @@ interface TableDisplayProps {
     selectedType: string | null;
   }) => void;
   removeField?: (fieldName: string) => void;
-  dropdownOptions?: string[];
+  dropdownOptions?: modelOption[];
 }
 /**
  * Used to display Model entries and edit them

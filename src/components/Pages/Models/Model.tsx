@@ -79,7 +79,12 @@ function Model() {
                     headers={["Name", "Type", "Action"]}
                     rows={modelStructure.fields}
                     rowKeys={["name", "type", "action"]}
-                    dropdownOptions={["String", "Symbol", "Number", "Text"]}
+                    dropdownOptions={[
+                      { uuid: "String", entryName: "String" },
+                      { uuid: "Symbol", entryName: "Symbol" },
+                      { uuid: "Number", entryName: "Number" },
+                      { uuid: "Boolean", entryName: "Boolean" },
+                    ]}
                     addNewField={async ({ userInput, selectedType }) => {
                       if (modelId) {
                         setModelStructure(
