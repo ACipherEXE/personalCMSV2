@@ -71,9 +71,9 @@ function ContentDisplay({
             <Input
               className="bg-black text-white border-white/20 placeholder:text-white/40 focus-visible:ring-white/40"
               placeholder={"Empty"}
-              defaultValue={rowContentData[row.id]?.en_US?.toString() || ""}
+              defaultValue={rowContentData[row.id]?.["en-US"]?.toString() || ""}
               onChange={(e) => {
-                updateField(row.id, "en_US", e.target.value);
+                updateField(row.id, "en-US", e.target.value);
               }}
             />
           </>
