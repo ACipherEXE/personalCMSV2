@@ -88,7 +88,7 @@ function Content() {
               {selectedSidebarItem === sidebarItems[0] &&
                 modelStructure?.fields && (
                   <ContentDisplay
-                    headers={["Name"]}
+                    headers={["Model"]}
                     rows={modelStructure.fields}
                     rowsContent={entryStructure?.fields || {}}
                     rowKeys={["name"]}
