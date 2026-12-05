@@ -11,5 +11,8 @@ export interface RefrenceDropdownInterface {
    * @param output.uuid - A string that contains textbox input.
    * @param output.entryName - A string that contains the chosen dropdown item.
    */
-  output: (output: { uuid: string; entryName: string }) => void;
+  output: (output: {
+    selectedRefrence: string;
+    selectedRefrenceUuid: string;
+  }) => void;
 }

@@ -35,6 +35,10 @@ function FieldPopUp({
   // The selected input of the user from the drop down. If nothing is selected a error ill occur.
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const [selectedTypeUuid, setSelectedTypeUuid] = useState<string | null>(null);
+  // If the user want to refrence other components then we need to handle it.
+  const [selectedRefrence, setSelectedRefrence] = useState<string>("null");
+  const [selectedRefrenceUuid, setSelectedRefrenceUuid] =
+    useState<string>("null");
   // Is the popup open or closed
   const [open, setOpen] = useState(false);
   // Error state
@@ -43,24 +47,53 @@ function FieldPopUp({
   // Last check before passing the input back.
   const handleSubmit = () => {
     // Validate user input and selected type
-    if (
-      !userInput.trim() ||
-      (dropdownOptions.length > 0 && !selectedTypeUuid)
-    ) {
-      setError(true);
-      return;
+    if (selectedTypeUuid === "refrence") {
+      console.log("First Check");
+      if (
+        !selectedRefrence.trim() ||
+        (dropdownOptions.length > 0 && !selectedTypeUuid)
+      ) {
+        console.log("Second Check");
+        setError(true);
+        return;
+      }
+      // Check if the userInput already exists in the rows array
+      if (
+        rowCheck.some(
+          (row) => row.name.toLowerCase() === selectedRefrence.toLowerCase(),
+        )
+      ) {
+        console.log("third Check");
+        setError(true);
+        return;
+      }
+      onSubmit({
+        userInput: selectedRefrence,
+        selectedType: selectedTypeUuid ? selectedTypeUuid : "",
+      });
+    } else {
+      if (
+        !userInput.trim() ||
+        (dropdownOptions.length > 0 && !selectedTypeUuid)
+      ) {
+        setError(true);
+        return;
+      }
+      // Check if the userInput already exists in the rows array
+      if (
+        rowCheck.some(
+          (row) => row.name.toLowerCase() === userInput.toLowerCase(),
+        )
+      ) {
+        setError(true);
+        return;
+      }
+      onSubmit({
+        userInput,
+        selectedType: selectedTypeUuid ? selectedTypeUuid : "",
+      });
     }
-    // Check if the userInput already exists in the rows array
-    if (
-      rowCheck.some((row) => row.name.toLowerCase() === userInput.toLowerCase())
-    ) {
-      setError(true);
-      return;
-    }
-    onSubmit({
-      userInput,
-      selectedType: selectedTypeUuid ? selectedTypeUuid : "",
-    });
+
     //TODO : CATCH ERRORS WHEN onSubmit fails.
     setOpen(false);
   };
@@ -72,6 +105,7 @@ function FieldPopUp({
         if (!open) {
           setUserInput("");
           setSelectedType("");
+          setSelectedTypeUuid("");
         }
       }}
     >
@@ -143,11 +177,10 @@ function FieldPopUp({
           {/* Refrences support */}
           {selectedTypeUuid === "refrence" && dropdownOptions.length > 0 && (
             <RefrenceDropdown
-              output={function (output: {
-                uuid: string;
-                entryName: string;
-              }): void {
-                throw new Error("Function not implemented.");
+              output={({ selectedRefrence, selectedRefrenceUuid }) => {
+                setSelectedRefrence(selectedRefrence);
+                setSelectedRefrenceUuid(selectedRefrenceUuid);
+                console.log(selectedRefrence, selectedRefrenceUuid);
               }}
             />
           )}

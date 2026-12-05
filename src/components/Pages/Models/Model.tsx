@@ -85,7 +85,7 @@ function Model() {
                       { uuid: "number", entryName: "Number" },
                       { uuid: "boolean", entryName: "Boolean" },
                       {
-                        uuid: "refrence",
+                        uuid: "Refrence",
                         entryName: "Refrence",
                       },
                     ]}
