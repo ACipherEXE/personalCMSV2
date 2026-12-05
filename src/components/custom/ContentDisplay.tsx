@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "../ui/table";
+import RefrenceContainer from "./RefrenceContainer";
 
 interface TableDisplayProps {
   headers: string[];
@@ -68,14 +69,20 @@ function ContentDisplay({
                 </>
               ))}
             </TableRow>
-            <Input
-              className="bg-black text-white border-white/20 placeholder:text-white/40 focus-visible:ring-white/40"
-              placeholder={"Empty"}
-              defaultValue={rowContentData[row.id]?.["en-US"]?.toString() || ""}
-              onChange={(e) => {
-                updateField(row.id, "en-US", e.target.value);
-              }}
-            />
+            {row.type === "refrence" ? (
+              <RefrenceContainer />
+            ) : (
+              <Input
+                className="bg-black text-white border-white/20 placeholder:text-white/40 focus-visible:ring-white/40"
+                placeholder={"Empty"}
+                defaultValue={
+                  rowContentData[row.id]?.["en-US"]?.toString() || ""
+                }
+                onChange={(e) => {
+                  updateField(row.id, "en-US", e.target.value);
+                }}
+              />
+            )}
           </>
         ))}
       </TableBody>
