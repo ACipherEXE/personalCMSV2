@@ -20,7 +20,26 @@ export const getContentModels = async (): Promise<modelInterface[]> => {
       return result;
     });
 };
-
+/**
+ * A API call that gets all the content models with only needed data.
+ * @returns An array of content models.
+ */
+export const getContentModelsRefrences = async (): Promise<
+  modelInterface[]
+> => {
+  return fetch(`${MIDDLE_API}/models/refrences`, {
+    method: "GET",
+  })
+    .then((response) => response.json())
+    .then((result) => {
+      return result;
+    });
+};
+/**
+ * Create a content model
+ * @param modelName - the name wanted for the model
+ * @returns the result of that created model
+ */
 export const createContentModel = async (
   modelName: string,
 ): Promise<modelInterface> => {
@@ -171,6 +190,12 @@ export const getSpecificContentEntry = async (
     });
 };
 
+/**
+ * Update the fields with the changes you did
+ * @param entryId - The id of the entry
+ * @param fields - The whole fields section of the content entry
+ * @returns
+ */
 export const updateSpecificContentEntry = async (
   entryId: string,
   fields: contentFieldsInterface,

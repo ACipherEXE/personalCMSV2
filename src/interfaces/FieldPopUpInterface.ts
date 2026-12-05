@@ -1,10 +1,10 @@
 import type { field, modelOption } from "./ModelInterface";
 
-export interface FeldPopUpOutput {
+export interface FieldPopUpOutput {
   userInput: string;
   selectedType: string | null;
 }
-export interface FeldPopUpInterface {
+export interface FieldPopUpInterface {
   /**header of the pop up */
   header: string;
   /**Description of what is the goal of the popup */

@@ -17,7 +17,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
-import type { FeldPopUpInterface } from "../../interfaces/FieldPopUpInterface";
+import type { FieldPopUpInterface } from "../../interfaces/FieldPopUpInterface";
+import RefrenceDropdown from "./RefrenceDropdown";
 
 function FieldPopUp({
   header = "header",
@@ -28,7 +29,7 @@ function FieldPopUp({
   dropdownPlaceholder = null,
   dropdownOptions = [],
   onSubmit,
-}: FeldPopUpInterface) {
+}: FieldPopUpInterface) {
   // The user input in the text box
   const [userInput, setUserInput] = useState("");
   // The selected input of the user from the drop down. If nothing is selected a error ill occur.
@@ -89,19 +90,21 @@ function FieldPopUp({
         </DialogHeader>
 
         <div className="space-y-4">
-          <Input
-            placeholder={placeholder}
-            onChange={(e) => {
-              setUserInput(e.target.value);
-              setError(false);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                handleSubmit();
-              }
-            }}
-            className="bg-black text-white border-white/20 placeholder:text-white/40 focus-visible:ring-white/40"
-          />
+          {selectedTypeUuid !== "refrence" && dropdownOptions.length > 0 && (
+            <Input
+              placeholder={placeholder}
+              onChange={(e) => {
+                setUserInput(e.target.value);
+                setError(false);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  handleSubmit();
+                }
+              }}
+              className="bg-black text-white border-white/20 placeholder:text-white/40 focus-visible:ring-white/40"
+            />
+          )}
           {error && (
             <DialogDescription className="text-white/60">
               <p className="text-red-500 text-sm">
@@ -136,6 +139,17 @@ function FieldPopUp({
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
+          )}
+          {/* Refrences support */}
+          {selectedTypeUuid === "refrence" && dropdownOptions.length > 0 && (
+            <RefrenceDropdown
+              output={function (output: {
+                uuid: string;
+                entryName: string;
+              }): void {
+                throw new Error("Function not implemented.");
+              }}
+            />
           )}
         </div>
 
