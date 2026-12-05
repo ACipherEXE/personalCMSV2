@@ -27,7 +27,7 @@ function Content() {
   const [entryStructure, setEntryStructure] = useState<contentInterface | null>(
     null,
   );
-  const sidebarItems = ["Model", "JSON structure"];
+  const sidebarItems = ["Content Editor", "JSON structure"];
   const [selectedSidebarItem, setSelectedSidebarItem] = useState<string | null>(
     sidebarItems[0],
   );
@@ -88,7 +88,7 @@ function Content() {
               {selectedSidebarItem === sidebarItems[0] &&
                 modelStructure?.fields && (
                   <ContentDisplay
-                    headers={["Model"]}
+                    headers={["Content Editor"]}
                     rows={modelStructure.fields}
                     rowsContent={entryStructure?.fields || {}}
                     rowKeys={["name"]}
