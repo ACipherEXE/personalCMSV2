@@ -47,8 +47,7 @@ function FieldPopUp({
   // Last check before passing the input back.
   const handleSubmit = () => {
     // Validate user input and selected type
-    console.log(selectedTypeUuid);
-    if (selectedRefrenceUuid?.toLowerCase() === "refrence") {
+    if (selectedTypeUuid?.toLowerCase() === "refrence") {
       if (
         !selectedRefrence.trim() ||
         (dropdownOptions.length > 0 && !selectedRefrenceUuid)
