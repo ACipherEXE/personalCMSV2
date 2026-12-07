@@ -82,11 +82,9 @@ function ContentDisplay({
         {rows.map((row, i) => (
           <>
             <TableRow key={i}>
-              {rowKeys.map((key) => (
-                <>
-                  <TableCell key={key}>{row[key]}</TableCell>
-                </>
-              ))}
+              <>
+                <TableCell key={row["name"]}>{row["name"]}</TableCell>
+              </>
             </TableRow>
             {row.type === "refrence" ? (
               <RefrenceContainer
