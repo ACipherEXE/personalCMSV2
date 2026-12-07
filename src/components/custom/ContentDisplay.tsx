@@ -3,6 +3,7 @@ import type {
   contentFieldsInterface,
   field,
   LocalizedField,
+  referenceInterface,
 } from "../../interfaces/ModelInterface";
 import { Input } from "../ui/input";
 import {
@@ -19,7 +20,7 @@ interface TableDisplayProps {
   headers: string[];
   rows: field[];
   rowsContent: {
-    [fieldName: string]: LocalizedField;
+    [fieldName: string]: LocalizedField | referenceInterface[];
   };
   rowKeys: string[];
   modifiedContent: (output: contentFieldsInterface) => void;
@@ -34,14 +35,32 @@ function ContentDisplay({
 }: TableDisplayProps) {
   const [rowContentData, setRowContentData] = useState(rowsContent);
 
-  const updateField = (fieldName: string, locale: string, newValue: string) => {
+  const updateField = (
+    fieldName: string,
+    locale: string,
+    newValue: string | referenceInterface[],
+    fieldType: string,
+  ) => {
+    /** No locale needed area */
+    if (fieldType === "refrence" && typeof newValue !== "string") {
+      setRowContentData((prev) => ({
+        ...prev,
+        [fieldName]: newValue,
+      }));
+      return;
+    }
+
+    /** Locale needed area */
     if (!locale) return;
-    setRowContentData((prev) => ({
-      ...prev,
-      [fieldName]: {
-        [locale]: newValue,
-      },
-    }));
+    if (typeof newValue === "string") {
+      setRowContentData((prev) => ({
+        ...prev,
+        [fieldName]: {
+          [locale]: newValue,
+        },
+      }));
+      return;
+    }
   };
 
   useEffect(() => {
@@ -70,7 +89,11 @@ function ContentDisplay({
               ))}
             </TableRow>
             {row.type === "refrence" ? (
-              <RefrenceContainer />
+              <RefrenceContainer
+                onChange={(refrencesLinked: string | referenceInterface[]) => {
+                  updateField(row.id, "", refrencesLinked, row.type);
+                }}
+              />
             ) : (
               <Input
                 className="bg-black text-white border-white/20 placeholder:text-white/40 focus-visible:ring-white/40"
@@ -79,7 +102,7 @@ function ContentDisplay({
                   rowContentData[row.id]?.["en-US"]?.toString() || ""
                 }
                 onChange={(e) => {
-                  updateField(row.id, "en-US", e.target.value);
+                  updateField(row.id, "en-US", e.target.value, row.type);
                 }}
               />
             )}

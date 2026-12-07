@@ -39,9 +39,13 @@ export interface modelOption {
 }
 
 export interface contentFieldsInterface {
-  [fieldName: string]: LocalizedField;
+  [fieldName: string]: LocalizedField | referenceInterface[];
 }
 
+export interface referenceInterface {
+  id: string;
+  entryName: string;
+}
 type LocalizedValue = string | number | boolean;
 
 export interface LocalizedField {

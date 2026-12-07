@@ -1,18 +1,34 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "../ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
 import { Link } from "react-router-dom";
 import { contentPath } from "../../paths/content-path";
-
-function RefrenceContainer() {
+import type {
+  contentInterface,
+  referenceInterface,
+} from "../../interfaces/ModelInterface";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../ui/table";
+import { formatDate } from "../../Functions/DateFixes";
+import { getContentEntries } from "../../API/MiddlewareAPICalls";
+interface RefrenceContainerProps {
+  onChange: (references: referenceInterface[]) => void;
+}
+function RefrenceContainer({ onChange }: RefrenceContainerProps) {
   // Is the popup open or closed
   const [open, setOpen] = useState(false);
   const [refrenceBoilerPlate, setFefrenceBoilerPlate] = useState([
@@ -29,8 +45,22 @@ function RefrenceContainer() {
       entryName: "Youtube",
     },
   ]);
+  const [entries, setEntries] = useState<contentInterface[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    const fetchModels = async () => {
+      setIsLoading(true);
+      const entries = (await getContentEntries()) || [];
+      setEntries(entries);
+      setIsLoading(false);
+    };
+
+    fetchModels();
+  }, []);
+
   return (
     <>
+      <Button onClick={() => onChange(refrenceBoilerPlate)}></Button>
       <div className="flex w-full flex-col gap-4">
         {/** List of refrences */}
         {/** Improvement wanted: Would like to have a slide out */}
@@ -70,7 +100,53 @@ function RefrenceContainer() {
                   Click a NULL you would like to refrence on this entry
                 </DialogDescription>
               </DialogHeader>
-
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="text-white">Name</TableHead>
+                    <TableHead className="text-white">Last Updated</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {isLoading ? (
+                    <TableRow>
+                      <TableCell colSpan={3} className="text-center">
+                        Loading...
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    <>
+                      {entries.length > 0 ? (
+                        <>
+                          {entries.map((entrie) => (
+                            <TableRow key={entrie.id}>
+                              <TableCell>
+                                <Link
+                                  to={`${contentPath.contentEntry + entrie.id}`}
+                                  className="text-blue-500 font-bold hover:text-blue-700 text-lg"
+                                >
+                                  {entrie.name}
+                                </Link>
+                              </TableCell>
+                              <TableCell>
+                                {formatDate(entrie.updatedAt)}
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </>
+                      ) : (
+                        <>
+                          <TableRow>
+                            <TableCell colSpan={3} className="text-center">
+                              No Models / Something went wrong
+                            </TableCell>
+                          </TableRow>
+                        </>
+                      )}
+                    </>
+                  )}
+                </TableBody>
+              </Table>
               {/** Later for future multiple add to refrence */}
               {/* <DialogFooter>
                 <Button
