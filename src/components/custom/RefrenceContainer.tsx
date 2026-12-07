@@ -57,7 +57,6 @@ function RefrenceContainer({
   }, [refrenceList]);
 
   function addToRefrenceList(refrence: any) {
-    console.log(refrence);
     setRefrenceList((prev) => [
       ...prev,
       { id: refrence.id, entryName: refrence.name },

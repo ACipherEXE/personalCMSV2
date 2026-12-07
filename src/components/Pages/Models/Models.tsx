@@ -66,6 +66,7 @@ function Models() {
           buttonText={"Create"}
           placeholder={"Entry name"}
           onSubmit={(output) => createNewModel(output)}
+          createMode={true}
         />
       </div>
       <Table>

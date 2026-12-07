@@ -28,6 +28,7 @@ function FieldPopUp({
   rowCheck = [],
   dropdownPlaceholder = null,
   dropdownOptions = [],
+  createMode = false,
   onSubmit,
 }: FieldPopUpInterface) {
   // The user input in the text box
@@ -37,8 +38,7 @@ function FieldPopUp({
   const [selectedTypeUuid, setSelectedTypeUuid] = useState<string | null>(null);
   // If the user want to refrence other components then we need to handle it.
   const [selectedRefrence, setSelectedRefrence] = useState<string>("null");
-  const [selectedRefrenceUuid, setSelectedRefrenceUuid] =
-    useState<string>("null");
+  const [selectedRefrenceUuid, setSelectedRefrenceUuid] = useState<string>("");
   // Is the popup open or closed
   const [open, setOpen] = useState(false);
   // Error state
@@ -47,21 +47,24 @@ function FieldPopUp({
   // Last check before passing the input back.
   const handleSubmit = () => {
     // Validate user input and selected type
-    if (selectedTypeUuid === "refrence") {
+    console.log(selectedTypeUuid);
+    if (selectedRefrenceUuid?.toLowerCase() === "refrence") {
       if (
         !selectedRefrence.trim() ||
-        (dropdownOptions.length > 0 && !selectedTypeUuid)
+        (dropdownOptions.length > 0 && !selectedRefrenceUuid)
       ) {
+        console.log("Check");
         setError(true);
         return;
       }
       // Check if the userInput already exists in the rows array
       if (
         rowCheck.some(
-          (row) => row.name.toLowerCase() === selectedRefrence.toLowerCase(),
+          (row) =>
+            row.name.toLowerCase() === selectedRefrenceUuid.toLowerCase(),
         )
       ) {
-        console.log("third Check");
+        console.log("Check1");
         setError(true);
         return;
       }
@@ -74,6 +77,7 @@ function FieldPopUp({
         !userInput.trim() ||
         (dropdownOptions.length > 0 && !selectedTypeUuid)
       ) {
+        console.log("Check2");
         setError(true);
         return;
       }
@@ -83,6 +87,7 @@ function FieldPopUp({
           (row) => row.name.toLowerCase() === userInput.toLowerCase(),
         )
       ) {
+        console.log("Check3");
         setError(true);
         return;
       }
@@ -122,7 +127,7 @@ function FieldPopUp({
         </DialogHeader>
 
         <div className="space-y-4">
-          {selectedTypeUuid !== "refrence" && dropdownOptions.length > 0 && (
+          {createMode && (
             <Input
               placeholder={placeholder}
               onChange={(e) => {
@@ -137,6 +142,22 @@ function FieldPopUp({
               className="bg-black text-white border-white/20 placeholder:text-white/40 focus-visible:ring-white/40"
             />
           )}
+          {selectedTypeUuid?.toLowerCase() !== "refrence" &&
+            dropdownOptions.length > 0 && (
+              <Input
+                placeholder={placeholder}
+                onChange={(e) => {
+                  setUserInput(e.target.value);
+                  setError(false);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    handleSubmit();
+                  }
+                }}
+                className="bg-black text-white border-white/20 placeholder:text-white/40 focus-visible:ring-white/40"
+              />
+            )}
           {error && (
             <DialogDescription className="text-white/60">
               <p className="text-red-500 text-sm">
@@ -161,6 +182,7 @@ function FieldPopUp({
                   <DropdownMenuItem
                     key={type.uuid}
                     onSelect={() => {
+                      console.log(type.uuid);
                       setSelectedType(type.entryName);
                       setSelectedTypeUuid(type.uuid);
                     }}
@@ -173,15 +195,17 @@ function FieldPopUp({
             </DropdownMenu>
           )}
           {/* Refrences support */}
-          {selectedTypeUuid === "refrence" && dropdownOptions.length > 0 && (
-            <RefrenceDropdown
-              output={({ selectedRefrence, selectedRefrenceUuid }) => {
-                setSelectedRefrence(selectedRefrence);
-                setSelectedRefrenceUuid(selectedRefrenceUuid);
-                console.log(selectedRefrence, selectedRefrenceUuid);
-              }}
-            />
-          )}
+          {selectedTypeUuid?.toLowerCase() === "refrence" &&
+            dropdownOptions.length > 0 && (
+              <RefrenceDropdown
+                output={({ selectedRefrence, selectedRefrenceUuid }) => {
+                  console.log(selectedRefrence);
+                  console.log(selectedRefrenceUuid);
+                  setSelectedRefrence(selectedRefrence);
+                  setSelectedRefrenceUuid(selectedRefrenceUuid);
+                }}
+              />
+            )}
         </div>
 
         <DialogFooter>

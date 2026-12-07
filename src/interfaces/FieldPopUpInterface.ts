@@ -35,4 +35,5 @@ export interface FieldPopUpInterface {
    *  <
    */
   dropdownOptions?: modelOption[];
+  createMode?: boolean;
 }

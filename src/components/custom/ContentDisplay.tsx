@@ -40,7 +40,10 @@ function ContentDisplay({
     fieldType: string,
   ) => {
     /** No locale needed area */
-    if (fieldType === "refrence" && typeof newValue !== "string") {
+    if (
+      fieldType.toLowerCase() === "refrence" &&
+      typeof newValue !== "string"
+    ) {
       setRowContentData((prev) => ({
         ...prev,
         [fieldName]: {
@@ -65,6 +68,7 @@ function ContentDisplay({
   useEffect(() => {
     // Send back the latest to content every change!
     modifiedContent(rowContentData);
+    console.log(rowContentData);
   }, [rowContentData]);
   return (
     <Table>
@@ -85,13 +89,14 @@ function ContentDisplay({
                 <TableCell key={row["name"]}>{row["name"]}</TableCell>
               </>
             </TableRow>
-            {row.type === "refrence" ? (
+            {row.type.toLowerCase() === "refrence" ? (
               <RefrenceContainer
                 modelName={row["name"]}
                 modelId={row["id"]}
                 // @ts-ignore
                 refrences={rowContentData[row.id]?.["en-US"]}
                 onChange={(refrencesLinked: referenceInterface[]) => {
+                  console.log(refrencesLinked);
                   updateField(row.id, "en-US", refrencesLinked, row.type);
                 }}
               />
