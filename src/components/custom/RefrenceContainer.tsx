@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 import { contentPath } from "../../paths/content-path";
 import type {
   contentInterface,
+  LocalizedField,
   referenceInterface,
 } from "../../interfaces/ModelInterface";
 import {
@@ -28,28 +29,17 @@ interface RefrenceContainerProps {
   onChange: (references: referenceInterface[]) => void;
   modelName: string;
   modelId: string;
+  refrences: referenceInterface[];
 }
 function RefrenceContainer({
   modelName,
   modelId,
   onChange,
+  refrences,
 }: RefrenceContainerProps) {
   // Is the popup open or closed
   const [open, setOpen] = useState(false);
-  const [refrenceBoilerPlate, setRefrenceBoilerPlate] = useState([
-    {
-      id: "01a23d6a-afa4-7a34-a15f-4cdc27b02240",
-      entryName: "Gran Turismo",
-    },
-    {
-      id: "01a23d6b-c604-7e71-bdaf-58908a8ee752",
-      entryName: "My Github",
-    },
-    {
-      id: "01a23d69-c3c3-7fac-92ad-1c4e7d07131c",
-      entryName: "Youtube",
-    },
-  ]);
+  const [refrenceList, setRefrenceList] = useState(refrences || []);
   const [entries, setEntries] = useState<contentInterface[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
@@ -62,13 +52,19 @@ function RefrenceContainer({
 
     fetchModels();
   }, [open]);
+  useEffect(() => {
+    onChange(refrenceList);
+  }, [refrenceList]);
 
   function addToRefrenceList(refrence: any) {
-    setRefrenceBoilerPlate((prev) => [
+    console.log(refrence);
+    setRefrenceList((prev) => [
       ...prev,
       { id: refrence.id, entryName: refrence.name },
     ]);
-    console.log(refrenceBoilerPlate);
+  }
+  function removeFromRefrenceList(arrayNumber: number) {
+    setRefrenceList((prev) => prev.filter((_, i) => i !== arrayNumber));
   }
 
   return (
@@ -76,15 +72,22 @@ function RefrenceContainer({
       <div className="flex w-full flex-col gap-4">
         {/** List of refrences */}
         {/** Improvement wanted: Would like to have a slide out when a ref is clicked*/}
-        {refrenceBoilerPlate.map((refrence) => (
-          <div className="flex w-full min-w-0 flex-col items-center gap-3 rounded-lg border border-white/20 bg-black p-6 px-2.5 py-4">
+        {refrenceList.map((refrence, i) => (
+          <div className="flex w-full min-w-0 flex-row items-center justify-center gap-3 rounded-lg border border-white/20 bg-black px-2.5 py-4">
             <Link
               to={`${contentPath.contentEntry + refrence.id}`}
               target="_blank"
-              className="text-blue-500 font-bold hover:text-blue-700 text-lg"
+              className="min-w-0 truncate text-lg font-bold text-blue-500 hover:text-blue-700"
             >
               {refrence.entryName}
             </Link>
+            <Button
+              type="button"
+              onClick={() => removeFromRefrenceList(i)}
+              className="shrink-0 border-red-500 bg-black text-red-500"
+            >
+              Remove
+            </Button>
           </div>
         ))}
         {/** Add refrences */}
@@ -109,7 +112,8 @@ function RefrenceContainer({
                   Add a {modelName} entry to refrence
                 </DialogTitle>
                 <DialogDescription className="text-white/60">
-                  Click a {modelName} entry you would like to refrence.
+                  Click a {modelName} entry you would like to refrence, click
+                  outside or the "X" when done.
                 </DialogDescription>
               </DialogHeader>
               <Table>

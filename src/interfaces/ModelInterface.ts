@@ -49,7 +49,7 @@ export interface referenceInterface {
 type LocalizedValue = string | number | boolean;
 
 export interface LocalizedField {
-  [locale: string]: LocalizedValue | undefined;
+  [locale: string]: LocalizedValue | referenceInterface[] | undefined;
 }
 
 export interface CreateDialogProps {

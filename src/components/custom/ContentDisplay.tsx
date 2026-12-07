@@ -39,11 +39,15 @@ function ContentDisplay({
     newValue: string | referenceInterface[],
     fieldType: string,
   ) => {
+    console.log("newValue", newValue);
     /** No locale needed area */
     if (fieldType === "refrence" && typeof newValue !== "string") {
+      console.log("newValue", newValue);
       setRowContentData((prev) => ({
         ...prev,
-        [fieldName]: newValue,
+        [fieldName]: {
+          [locale]: newValue,
+        },
       }));
       return;
     }
@@ -60,9 +64,10 @@ function ContentDisplay({
       return;
     }
   };
-  console.log(rows);
+  console.log(rowContentData);
   useEffect(() => {
     // Send back the latest to content every change!
+    console.log("rowContentData");
     modifiedContent(rowContentData);
   }, [rowContentData]);
   return (
@@ -88,8 +93,10 @@ function ContentDisplay({
               <RefrenceContainer
                 modelName={row["name"]}
                 modelId={row["id"]}
+                // @ts-ignore
+                refrences={rowContentData[row.id]?.["en-US"]}
                 onChange={(refrencesLinked: referenceInterface[]) => {
-                  updateField(row.id, "", refrencesLinked, row.type);
+                  updateField(row.id, "en-US", refrencesLinked, row.type);
                 }}
               />
             ) : (
