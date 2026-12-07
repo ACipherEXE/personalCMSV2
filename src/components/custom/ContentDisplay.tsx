@@ -39,10 +39,8 @@ function ContentDisplay({
     newValue: string | referenceInterface[],
     fieldType: string,
   ) => {
-    console.log("newValue", newValue);
     /** No locale needed area */
     if (fieldType === "refrence" && typeof newValue !== "string") {
-      console.log("newValue", newValue);
       setRowContentData((prev) => ({
         ...prev,
         [fieldName]: {
@@ -64,10 +62,8 @@ function ContentDisplay({
       return;
     }
   };
-  console.log(rowContentData);
   useEffect(() => {
     // Send back the latest to content every change!
-    console.log("rowContentData");
     modifiedContent(rowContentData);
   }, [rowContentData]);
   return (

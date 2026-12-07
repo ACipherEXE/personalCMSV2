@@ -57,12 +57,10 @@ function Contents() {
    * @param output - uses the output of FieldPopUp to name the new Model.
    */
   async function createNewContent(output: any): Promise<void> {
-    console.log("Create content with name:", output);
     const newContent = await createContentEntry(
       output.selectedType ?? "",
       output.userInput,
     );
-    console.log("newContent", newContent);
     navigate(`${contentPath.contentEntry}${newContent?.id}`);
   }
 

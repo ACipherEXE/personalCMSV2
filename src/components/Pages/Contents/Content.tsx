@@ -42,8 +42,6 @@ function Content() {
       const entry = (await getSpecificContentEntry(entryId)) || null;
       if (!entry?.modelUuid) return;
       const model = (await getSpecificContentModel(entry.modelUuid)) || null;
-      console.log("model", model);
-      console.log("entry", entry);
       setModelStructure(model ?? null);
       setEntryStructure(entry ?? null);
       setIsLoading(false);
@@ -74,7 +72,6 @@ function Content() {
             buttonText="Publish"
             onButtonClick={() => {
               if (!entryStructure || !entryId) return;
-              console.log("entryStructure?.fields", entryStructure?.fields);
               updateSpecificContentEntry(entryId, entryStructure?.fields);
             }}
           />
@@ -94,7 +91,6 @@ function Content() {
                     rowsContent={entryStructure?.fields || {}}
                     modifiedContent={(output) => {
                       setEntryStructure((prev) => {
-                        console.log("output", output);
                         if (!prev) return prev;
                         return {
                           ...prev,

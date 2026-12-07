@@ -48,12 +48,10 @@ function FieldPopUp({
   const handleSubmit = () => {
     // Validate user input and selected type
     if (selectedTypeUuid === "refrence") {
-      console.log("First Check");
       if (
         !selectedRefrence.trim() ||
         (dropdownOptions.length > 0 && !selectedTypeUuid)
       ) {
-        console.log("Second Check");
         setError(true);
         return;
       }

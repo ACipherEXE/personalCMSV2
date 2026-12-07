@@ -53,7 +53,7 @@ function Models() {
     if (newModel?.uuid) {
       navigate(`${modelPath.modelEntry}${newModel.uuid}`);
     } else {
-      console.log("add a handle for error");
+      //add a handle for error
     }
   }
   return (
