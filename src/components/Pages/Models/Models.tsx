@@ -17,9 +17,7 @@ import type { modelInterface } from "../../../interfaces/ModelInterface";
 // import { getContentModels } from "../../../API/superBaseAPICalls";
 import { useEffect, useState } from "react";
 import { formatDate } from "../../../Functions/DateFixes";
-import { createModel } from "../../../Functions/ModelMakerAndEditor";
 import FieldPopUp from "../../custom/FieldPopUp";
-import type { FeldPopUpOutput } from "../../../interfaces/FieldPopUpInterface";
 import {
   createContentModel,
   getContentModels,
@@ -50,7 +48,7 @@ function Models() {
    * If not it will navigate to the Model page so the user can modify its structure for its use in entries.
    * @param output - uses the output of FieldPopUp to name the new Model.
    */
-  async function createNewModel(output: FeldPopUpOutput): Promise<void> {
+  async function createNewModel(output: any): Promise<void> {
     const newModel = await createContentModel(output.userInput);
     if (newModel?.uuid) {
       navigate(`${modelPath.modelEntry}${newModel.uuid}`);

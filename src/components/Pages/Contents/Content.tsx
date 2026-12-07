@@ -91,7 +91,6 @@ function Content() {
                     headers={["Content Editor"]}
                     rows={modelStructure.fields}
                     rowsContent={entryStructure?.fields || {}}
-                    rowKeys={["name"]}
                     modifiedContent={(output) => {
                       setEntryStructure((prev) => {
                         if (!prev) return prev;

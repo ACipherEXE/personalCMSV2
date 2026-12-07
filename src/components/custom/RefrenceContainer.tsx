@@ -36,7 +36,7 @@ function RefrenceContainer({
 }: RefrenceContainerProps) {
   // Is the popup open or closed
   const [open, setOpen] = useState(false);
-  const [refrenceBoilerPlate, setFefrenceBoilerPlate] = useState([
+  const [refrenceBoilerPlate, setRefrenceBoilerPlate] = useState([
     {
       id: "01a23d6a-afa4-7a34-a15f-4cdc27b02240",
       entryName: "Gran Turismo",
@@ -62,6 +62,14 @@ function RefrenceContainer({
 
     fetchModels();
   }, [open]);
+
+  function addToRefrenceList(refrence: any) {
+    setRefrenceBoilerPlate((prev) => [
+      ...prev,
+      { id: refrence.id, entryName: refrence.name },
+    ]);
+    console.log(refrenceBoilerPlate);
+  }
 
   return (
     <>
@@ -125,12 +133,12 @@ function RefrenceContainer({
                           {entries.map((entrie) => (
                             <TableRow key={entrie.id}>
                               <TableCell>
-                                <Link
-                                  to={`${contentPath.contentEntry + entrie.id}`}
+                                <div
+                                  onClick={() => addToRefrenceList(entrie)}
                                   className="text-blue-500 font-bold hover:text-blue-700 text-lg"
                                 >
                                   {entrie.name}
-                                </Link>
+                                </div>
                               </TableCell>
                               <TableCell>
                                 {formatDate(entrie.updatedAt)}
@@ -152,16 +160,6 @@ function RefrenceContainer({
                   )}
                 </TableBody>
               </Table>
-              {/** Later for future multiple add to refrence */}
-              {/* <DialogFooter>
-                <Button
-                  type="submit"
-                  //   onClick={handleSubmit}
-                  className="bg-white text-black hover:bg-white/80"
-                >
-                  
-                </Button>
-              </DialogFooter> */}
             </DialogContent>
           </Dialog>
         </div>

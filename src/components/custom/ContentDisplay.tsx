@@ -22,14 +22,12 @@ interface TableDisplayProps {
   rowsContent: {
     [fieldName: string]: LocalizedField | referenceInterface[];
   };
-  rowKeys: string[];
   modifiedContent: (output: contentFieldsInterface) => void;
 }
 
 function ContentDisplay({
   headers,
   rows,
-  rowKeys,
   rowsContent,
   modifiedContent,
 }: TableDisplayProps) {
@@ -90,7 +88,7 @@ function ContentDisplay({
               <RefrenceContainer
                 modelName={row["name"]}
                 modelId={row["id"]}
-                onChange={(refrencesLinked: string | referenceInterface[]) => {
+                onChange={(refrencesLinked: referenceInterface[]) => {
                   updateField(row.id, "", refrencesLinked, row.type);
                 }}
               />
@@ -99,6 +97,7 @@ function ContentDisplay({
                 className="bg-black text-white border-white/20 placeholder:text-white/40 focus-visible:ring-white/40"
                 placeholder={"Empty"}
                 defaultValue={
+                  // @ts-ignore
                   rowContentData[row.id]?.["en-US"]?.toString() || ""
                 }
                 onChange={(e) => {

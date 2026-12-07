@@ -24,7 +24,6 @@ import { useEffect, useState } from "react";
 import { formatDate } from "../../../Functions/DateFixes";
 import { contentPath } from "../../../paths/content-path";
 import FieldPopUp from "../../custom/FieldPopUp";
-import type { FeldPopUpOutput } from "../../../interfaces/FieldPopUpInterface";
 import type {
   contentInterface,
   modelOption,
@@ -57,7 +56,7 @@ function Contents() {
    * If not it will navigate to the Model page so the user can modify its structure for its use in entries.
    * @param output - uses the output of FieldPopUp to name the new Model.
    */
-  async function createNewContent(output: FeldPopUpOutput): Promise<void> {
+  async function createNewContent(output: any): Promise<void> {
     console.log("Create content with name:", output);
     const newContent = await createContentEntry(
       output.selectedType ?? "",
