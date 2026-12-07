@@ -62,7 +62,7 @@ function ContentDisplay({
       return;
     }
   };
-
+  console.log(rows);
   useEffect(() => {
     // Send back the latest to content every change!
     modifiedContent(rowContentData);
@@ -90,6 +90,7 @@ function ContentDisplay({
             </TableRow>
             {row.type === "refrence" ? (
               <RefrenceContainer
+                modelName={row["id"]}
                 onChange={(refrencesLinked: string | referenceInterface[]) => {
                   updateField(row.id, "", refrencesLinked, row.type);
                 }}

@@ -152,6 +152,21 @@ export const getContentEntries = async (): Promise<contentInterface[]> => {
       return result;
     });
 };
+/**
+ * A API call that gets all the content entries from the database.
+ * @returns An array of content models.
+ */
+export const getContentEntriesOfAModel = async (
+  modelUuid: string,
+): Promise<contentInterface[]> => {
+  return fetch(`${MIDDLE_API}/entries/ofModel/${modelUuid}`, {
+    method: "GET",
+  })
+    .then((response) => response.json())
+    .then((result) => {
+      return result;
+    });
+};
 export const createContentEntry = async (
   modelUuid: string,
   entryName: string,

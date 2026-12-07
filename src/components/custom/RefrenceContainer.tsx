@@ -18,17 +18,17 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
 } from "../ui/table";
 import { formatDate } from "../../Functions/DateFixes";
-import { getContentEntries } from "../../API/MiddlewareAPICalls";
+import { getContentEntriesOfAModel } from "../../API/MiddlewareAPICalls";
 interface RefrenceContainerProps {
   onChange: (references: referenceInterface[]) => void;
+  modelName: string;
 }
-function RefrenceContainer({ onChange }: RefrenceContainerProps) {
+function RefrenceContainer({ modelName, onChange }: RefrenceContainerProps) {
   // Is the popup open or closed
   const [open, setOpen] = useState(false);
   const [refrenceBoilerPlate, setFefrenceBoilerPlate] = useState([
@@ -50,17 +50,16 @@ function RefrenceContainer({ onChange }: RefrenceContainerProps) {
   useEffect(() => {
     const fetchModels = async () => {
       setIsLoading(true);
-      const entries = (await getContentEntries()) || [];
+      const entries = (await getContentEntriesOfAModel(modelName)) || [];
       setEntries(entries);
       setIsLoading(false);
     };
 
     fetchModels();
-  }, []);
+  }, [open]);
 
   return (
     <>
-      <Button onClick={() => onChange(refrenceBoilerPlate)}></Button>
       <div className="flex w-full flex-col gap-4">
         {/** List of refrences */}
         {/** Improvement wanted: Would like to have a slide out */}
