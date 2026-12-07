@@ -88,7 +88,8 @@ function ContentDisplay({
             </TableRow>
             {row.type === "refrence" ? (
               <RefrenceContainer
-                modelName={row["id"]}
+                modelName={row["name"]}
+                modelId={row["id"]}
                 onChange={(refrencesLinked: string | referenceInterface[]) => {
                   updateField(row.id, "", refrencesLinked, row.type);
                 }}

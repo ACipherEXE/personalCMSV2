@@ -27,8 +27,13 @@ import { getContentEntriesOfAModel } from "../../API/MiddlewareAPICalls";
 interface RefrenceContainerProps {
   onChange: (references: referenceInterface[]) => void;
   modelName: string;
+  modelId: string;
 }
-function RefrenceContainer({ modelName, onChange }: RefrenceContainerProps) {
+function RefrenceContainer({
+  modelName,
+  modelId,
+  onChange,
+}: RefrenceContainerProps) {
   // Is the popup open or closed
   const [open, setOpen] = useState(false);
   const [refrenceBoilerPlate, setFefrenceBoilerPlate] = useState([
@@ -50,7 +55,7 @@ function RefrenceContainer({ modelName, onChange }: RefrenceContainerProps) {
   useEffect(() => {
     const fetchModels = async () => {
       setIsLoading(true);
-      const entries = (await getContentEntriesOfAModel(modelName)) || [];
+      const entries = (await getContentEntriesOfAModel(modelId)) || [];
       setEntries(entries);
       setIsLoading(false);
     };
@@ -62,7 +67,7 @@ function RefrenceContainer({ modelName, onChange }: RefrenceContainerProps) {
     <>
       <div className="flex w-full flex-col gap-4">
         {/** List of refrences */}
-        {/** Improvement wanted: Would like to have a slide out */}
+        {/** Improvement wanted: Would like to have a slide out when a ref is clicked*/}
         {refrenceBoilerPlate.map((refrence) => (
           <div className="flex w-full min-w-0 flex-col items-center gap-3 rounded-lg border border-white/20 bg-black p-6 px-2.5 py-4">
             <Link
@@ -93,10 +98,10 @@ function RefrenceContainer({ modelName, onChange }: RefrenceContainerProps) {
             <DialogContent className="bg-black text-white border-white/20">
               <DialogHeader>
                 <DialogTitle className="text-white">
-                  Add a NULL to refrence
+                  Add a {modelName} entry to refrence
                 </DialogTitle>
                 <DialogDescription className="text-white/60">
-                  Click a NULL you would like to refrence on this entry
+                  Click a {modelName} entry you would like to refrence.
                 </DialogDescription>
               </DialogHeader>
               <Table>
@@ -137,7 +142,8 @@ function RefrenceContainer({ modelName, onChange }: RefrenceContainerProps) {
                         <>
                           <TableRow>
                             <TableCell colSpan={3} className="text-center">
-                              No Models / Something went wrong
+                              No content entries / Something went wrong{" "}
+                              {"(╥﹏╥)"}
                             </TableCell>
                           </TableRow>
                         </>
