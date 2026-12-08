@@ -1,7 +1,7 @@
 # personalCMSV2
 An open-source CMS (Not finished)
 - A video demo of the project: https://www.youtube.com/watch?v=9Y4BNF7kEQI
-All work is subject to change, and the database structure as well. 
+- All work is subject to change, and the database structure as well. 
 
 <img width="821" height="737" alt="image" src="https://github.com/user-attachments/assets/e60d9eeb-6ac3-494a-99a8-be38af938568" />
 
