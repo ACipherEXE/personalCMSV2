@@ -45,6 +45,7 @@ export interface contentFieldsInterface {
 export interface referenceInterface {
   id: string;
   entryName: string;
+  fieldName: string;
 }
 type LocalizedValue = string | number | boolean;
 

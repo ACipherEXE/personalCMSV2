@@ -25,6 +25,7 @@ import {
 } from "../ui/table";
 import { formatDate } from "../../Functions/DateFixes";
 import { getContentEntriesOfAModel } from "../../API/MiddlewareAPICalls";
+import { camelCaseGenerator } from "../../Functions/StringFixes";
 interface RefrenceContainerProps {
   onChange: (references: referenceInterface[]) => void;
   modelName: string;
@@ -59,7 +60,11 @@ function RefrenceContainer({
   function addToRefrenceList(refrence: any) {
     setRefrenceList((prev) => [
       ...prev,
-      { id: refrence.id, entryName: refrence.name },
+      {
+        id: refrence.id,
+        entryName: refrence.name,
+        fieldName: camelCaseGenerator(refrence.name),
+      },
     ]);
   }
   function removeFromRefrenceList(arrayNumber: number) {
