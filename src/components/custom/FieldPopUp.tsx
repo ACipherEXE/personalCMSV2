@@ -1,5 +1,4 @@
 import { useState } from "react";
-import type { field, modelOption } from "../../interfaces/ModelInterface";
 import { Button } from "../ui/button";
 import {
   Dialog,
