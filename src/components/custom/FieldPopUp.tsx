@@ -197,8 +197,6 @@ function FieldPopUp({
             dropdownOptions.length > 0 && (
               <RefrenceDropdown
                 output={({ selectedRefrence, selectedRefrenceUuid }) => {
-                  console.log(selectedRefrence);
-                  console.log(selectedRefrenceUuid);
                   setSelectedRefrence(selectedRefrence);
                   setSelectedRefrenceUuid(selectedRefrenceUuid);
                 }}
