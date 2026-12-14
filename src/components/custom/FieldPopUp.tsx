@@ -51,7 +51,6 @@ function FieldPopUp({
         !selectedRefrence.trim() ||
         (dropdownOptions.length > 0 && !selectedRefrenceUuid)
       ) {
-        console.log("Check");
         setError(true);
         return;
       }
@@ -62,7 +61,6 @@ function FieldPopUp({
             row.name.toLowerCase() === selectedRefrenceUuid.toLowerCase(),
         )
       ) {
-        console.log("Check1");
         setError(true);
         return;
       }
@@ -75,7 +73,6 @@ function FieldPopUp({
         !userInput.trim() ||
         (dropdownOptions.length > 0 && !selectedTypeUuid)
       ) {
-        console.log("Check2");
         setError(true);
         return;
       }
@@ -85,7 +82,6 @@ function FieldPopUp({
           (row) => row.name.toLowerCase() === userInput.toLowerCase(),
         )
       ) {
-        console.log("Check3");
         setError(true);
         return;
       }
@@ -180,7 +176,6 @@ function FieldPopUp({
                   <DropdownMenuItem
                     key={type.uuid}
                     onSelect={() => {
-                      console.log(type.uuid);
                       setSelectedType(type.entryName);
                       setSelectedTypeUuid(type.uuid);
                     }}
