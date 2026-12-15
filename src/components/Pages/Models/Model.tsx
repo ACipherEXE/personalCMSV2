@@ -11,6 +11,7 @@ import {
   getSpecificContentModel,
   removeFieldFromContentModel,
 } from "../../../API/MiddlewareAPICalls";
+import { typesList } from "../../../constants/Types";
 
 /**
  * This is used to edit, read and add functions to models. Think of this area as a blueprint editor.
@@ -79,16 +80,7 @@ function Model() {
                     headers={["Name", "Type", "Action"]}
                     rows={modelStructure.fields}
                     rowKeys={["name", "type", "action"]}
-                    dropdownOptions={[
-                      { uuid: "string", entryName: "String" },
-                      { uuid: "symbol", entryName: "Symbol" },
-                      { uuid: "number", entryName: "Number" },
-                      { uuid: "boolean", entryName: "Boolean" },
-                      {
-                        uuid: "Refrence",
-                        entryName: "Refrence",
-                      },
-                    ]}
+                    dropdownOptions={typesList}
                     addNewField={async ({ userInput, selectedType }) => {
                       if (modelId) {
                         setModelStructure(

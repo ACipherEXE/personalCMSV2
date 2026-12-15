@@ -18,7 +18,7 @@ import {
 } from "../ui/dropdown-menu";
 import type { FieldPopUpInterface } from "../../interfaces/FieldPopUpInterface";
 import RefrenceDropdown from "./RefrenceDropdown";
-
+import { types } from "../../constants/Types";
 function FieldPopUp({
   header = "header",
   description = "description",
@@ -46,7 +46,7 @@ function FieldPopUp({
   // Last check before passing the input back.
   const handleSubmit = () => {
     // Validate user input and selected type
-    if (selectedTypeUuid?.toLowerCase() === "refrence") {
+    if (selectedTypeUuid?.toLowerCase() === types.reference) {
       if (
         !selectedRefrence.trim() ||
         (dropdownOptions.length > 0 && !selectedRefrenceUuid)
@@ -66,7 +66,8 @@ function FieldPopUp({
       }
       onSubmit({
         userInput: selectedRefrence,
-        selectedType: selectedTypeUuid ? selectedTypeUuid : "",
+        selectedType: selectedType ? selectedType : "",
+        selectedTypeUuid: selectedTypeUuid ? selectedTypeUuid : "",
       });
     } else {
       if (
@@ -87,7 +88,8 @@ function FieldPopUp({
       }
       onSubmit({
         userInput,
-        selectedType: selectedTypeUuid ? selectedTypeUuid : "",
+        selectedType: selectedType ? selectedType : "",
+        selectedTypeUuid: selectedTypeUuid ? selectedTypeUuid : "",
       });
     }
 
@@ -136,7 +138,7 @@ function FieldPopUp({
               className="bg-black text-white border-white/20 placeholder:text-white/40 focus-visible:ring-white/40"
             />
           )}
-          {selectedTypeUuid?.toLowerCase() !== "refrence" &&
+          {selectedTypeUuid?.toLowerCase() !== types.reference &&
             dropdownOptions.length > 0 && (
               <Input
                 placeholder={placeholder}
@@ -188,7 +190,7 @@ function FieldPopUp({
             </DropdownMenu>
           )}
           {/* Refrences support */}
-          {selectedTypeUuid?.toLowerCase() === "refrence" &&
+          {selectedTypeUuid?.toLowerCase() === types.reference &&
             dropdownOptions.length > 0 && (
               <RefrenceDropdown
                 output={({ selectedRefrence, selectedRefrenceUuid }) => {

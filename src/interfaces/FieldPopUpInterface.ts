@@ -19,7 +19,11 @@ export interface FieldPopUpInterface {
    * @param output.userInput - A string that contains textbox input.
    * @param output.selectedType - A string that contains the chosen dropdown item.
    */
-  onSubmit: (output: { userInput: string; selectedType: string }) => void;
+  onSubmit: (output: {
+    userInput: string;
+    selectedType: string;
+    selectedTypeUuid: string;
+  }) => void;
   /**
    * A optional check to make sure you dont have duplicates in the names of you model. Used in the model page.
    * Pass the model that follows the field interface and we will compare the name.

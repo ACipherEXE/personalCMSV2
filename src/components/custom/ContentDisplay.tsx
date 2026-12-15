@@ -17,6 +17,7 @@ import {
 import RefrenceContainer from "./RefrenceContainer";
 import { fields } from "../../constants/Fields";
 import { languageCodes } from "../../constants/LanguageCodes";
+import { types } from "../../constants/Types";
 interface TableDisplayProps {
   headers: string[];
   rows: field[];
@@ -89,7 +90,7 @@ function ContentDisplay({
                 <TableCell key={row[fields.name]}>{row[fields.name]}</TableCell>
               </>
             </TableRow>
-            {row.type.toLowerCase() === "refrence" ? (
+            {row.type.toLowerCase() === types.reference ? (
               <RefrenceContainer
                 modelName={row[fields.name]}
                 modelId={row[fields.id]}
