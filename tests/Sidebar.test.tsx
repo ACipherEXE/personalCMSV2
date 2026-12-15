@@ -19,7 +19,7 @@ describe("SideBar", () => {
     expect(screen.getByText(sidebarItems[1])).toBeInTheDocument();
   });
 
-  it("When a sidebarItem is clicked it should change the selectedSidebarItem", async () => {
+  it("When a sidebarItem is clicked it should update the selectedSidebarItem", async () => {
     render(
       <SideBar
         sidebarItems={sidebarItems}
