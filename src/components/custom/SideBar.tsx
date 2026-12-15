@@ -5,7 +5,7 @@ import { Button } from "../ui/button";
  * @param  onItemClick Passes the clicked sidebarItems string. Use it ffor any action.
  * @param buttonText (Optional: Needs onButtonClick to display) Text to display on the button.
  * @param onButtonClick (Optional: Needs buttonText to display) The action you would like the button to do when pressed.
- * @returns The sidebar UI
+ * @returns The sidebar UX
  */
 function SideBar({
   sidebarItems,
