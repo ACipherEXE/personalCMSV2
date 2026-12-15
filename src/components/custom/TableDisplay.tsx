@@ -67,6 +67,7 @@ function TableDisplay({
                     </Button>
                   </TableCell>
                 ) : (
+                  // @ts-expect-error key is a string
                   <TableCell key={key}>{row[key]}</TableCell>
                 )}
               </React.Fragment>
