@@ -43,7 +43,7 @@ function ContentDisplay({
   ) => {
     /** No locale needed area */
     if (
-      fieldType.toLowerCase() === "refrence" &&
+      fieldType.toLowerCase() === types.reference &&
       typeof newValue !== "string"
     ) {
       setRowContentData((prev) => ({

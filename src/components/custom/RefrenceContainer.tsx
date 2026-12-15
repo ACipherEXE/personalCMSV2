@@ -76,7 +76,7 @@ function RefrenceContainer({
       <div className="flex w-full flex-col gap-4">
         {/** List of refrences */}
         {/** Improvement wanted: Would like to have a slide out when a ref is clicked*/}
-        {refrenceList.map((refrence, i) => (
+        {refrenceList.map((refrence, id) => (
           <div className="flex w-full min-w-0 flex-row items-center justify-center gap-3 rounded-lg border border-white/20 bg-black px-2.5 py-4">
             <Link
               to={`${contentPath.contentEntry + refrence.id}`}
@@ -87,7 +87,7 @@ function RefrenceContainer({
             </Link>
             <Button
               type="button"
-              onClick={() => removeFromRefrenceList(i)}
+              onClick={() => removeFromRefrenceList(id)}
               className="shrink-0 border-red-500 bg-black text-red-500"
             >
               Remove

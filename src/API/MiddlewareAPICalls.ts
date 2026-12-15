@@ -215,6 +215,7 @@ export const updateSpecificContentEntry = async (
   entryId: string,
   fields: contentFieldsInterface,
 ): Promise<contentInterface | null> => {
+  console.log("fields", fields);
   return fetch(`${MIDDLE_API}/entry/${entryId}`, {
     method: "PATCH",
     headers: {
