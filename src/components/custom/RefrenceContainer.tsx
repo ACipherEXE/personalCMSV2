@@ -23,9 +23,9 @@ import {
   TableHeader,
   TableRow,
 } from "../ui/table";
-import { formatDate } from "../../Functions/DateFixes";
+import { formatDate } from "../../functions/DateFixes";
 import { getContentEntriesOfAModel } from "../../API/MiddlewareAPICalls";
-import { camelCaseGenerator } from "../../Functions/StringFixes";
+import { camelCaseGenerator } from "../../functions/StringFixes";
 interface RefrenceContainerProps {
   onChange: (references: referenceInterface[]) => void;
   modelName: string;

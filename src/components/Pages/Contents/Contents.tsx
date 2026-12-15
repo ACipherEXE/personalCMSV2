@@ -21,7 +21,7 @@ import {
   getContentModels,
 } from "../../../API/MiddlewareAPICalls";
 import { useEffect, useState } from "react";
-import { formatDate } from "../../../Functions/DateFixes";
+import { formatDate } from "../../../functions/DateFixes";
 import { contentPath } from "../../../paths/content-path";
 import FieldPopUp from "../../custom/FieldPopUp";
 import type {

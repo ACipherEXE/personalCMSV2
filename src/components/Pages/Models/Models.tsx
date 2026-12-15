@@ -16,7 +16,7 @@ import { modelPath } from "../../../paths/model-paths";
 import type { modelInterface } from "../../../interfaces/ModelInterface";
 // import { getContentModels } from "../../../API/superBaseAPICalls";
 import { useEffect, useState } from "react";
-import { formatDate } from "../../../Functions/DateFixes";
+import { formatDate } from "../../../functions/DateFixes";
 import FieldPopUp from "../../custom/FieldPopUp";
 import {
   createContentModel,

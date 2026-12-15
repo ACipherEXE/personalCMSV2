@@ -15,7 +15,8 @@ import {
   TableRow,
 } from "../ui/table";
 import RefrenceContainer from "./RefrenceContainer";
-
+import { fields } from "../../constants/Fields";
+import { languageCodes } from "../../constants/LanguageCodes";
 interface TableDisplayProps {
   headers: string[];
   rows: field[];
@@ -85,17 +86,22 @@ function ContentDisplay({
           <>
             <TableRow key={i}>
               <>
-                <TableCell key={row["name"]}>{row["name"]}</TableCell>
+                <TableCell key={row[fields.name]}>{row[fields.name]}</TableCell>
               </>
             </TableRow>
             {row.type.toLowerCase() === "refrence" ? (
               <RefrenceContainer
-                modelName={row["name"]}
-                modelId={row["id"]}
+                modelName={row[fields.name]}
+                modelId={row[fields.id]}
                 // @ts-ignore
-                refrences={rowContentData[row.id]?.["en-US"]}
+                refrences={rowContentData[row.id]?.[languageCodes.enUS]}
                 onChange={(refrencesLinked: referenceInterface[]) => {
-                  updateField(row.id, "en-US", refrencesLinked, row.type);
+                  updateField(
+                    row.id,
+                    languageCodes.enUS,
+                    refrencesLinked,
+                    row.type,
+                  );
                 }}
               />
             ) : (
@@ -104,10 +110,15 @@ function ContentDisplay({
                 placeholder={"Empty"}
                 defaultValue={
                   // @ts-ignore
-                  rowContentData[row.id]?.["en-US"]?.toString() || ""
+                  rowContentData[row.id]?.[languageCodes.enUS]?.toString() || ""
                 }
                 onChange={(e) => {
-                  updateField(row.id, "en-US", e.target.value, row.type);
+                  updateField(
+                    row.id,
+                    languageCodes.enUS,
+                    e.target.value,
+                    row.type,
+                  );
                 }}
               />
             )}
