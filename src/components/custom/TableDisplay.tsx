@@ -89,7 +89,6 @@ function TableDisplay({
                 }}
                 dropdownPlaceholder="Choose a type"
                 dropdownOptions={dropdownOptions}
-                rows={rows}
               />
             </TableCell>
           )}
