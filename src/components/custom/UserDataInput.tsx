@@ -1,7 +1,7 @@
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "../ui/field";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
-import type { UserDataInputProps } from "../../interfaces/UserDataInput.types";
+import type { UserDataInputInterface } from "../../interfaces/UserDataInput";
 
 /**
  *
@@ -31,7 +31,7 @@ function UserDataInput({
   value,
   buttonInline = false,
   shouldButtonBeShown = true,
-}: UserDataInputProps) {
+}: UserDataInputInterface) {
   return (
     <>
       <div className="w-2/4">
