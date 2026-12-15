@@ -57,7 +57,7 @@ function ContentDisplay({
 
     /** Locale needed area */
     if (!locale) return;
-    if (typeof newValue === "string") {
+    if (typeof newValue === types.string) {
       setRowContentData((prev) => ({
         ...prev,
         [fieldName]: {
