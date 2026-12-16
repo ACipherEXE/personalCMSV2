@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import TableDisplay from "../src/components/custom/TableDisplay";
 import userEvent from "@testing-library/user-event";
 import { typesList } from "../src/constants/Types";
@@ -48,60 +48,7 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 describe("TableDisplay", () => {
-  it("It should display the two fields and the types", () => {
-    render(
-      modelStructure?.fields && (
-        <TableDisplay
-          headers={["Name", "Type", "Action"]}
-          rows={modelStructure.fields}
-          rowKeys={["name", "type", "action"]}
-          dropdownOptions={typesList}
-          addNewField={async ({ userInput, selectedType }) => {
-            if (modelId) {
-              addNewFieldDummy(userInput, selectedType);
-            }
-          }}
-          removeField={async (fieldName) => {
-            if (modelId) {
-              removeFieldFromContentModelDummy(fieldName);
-            }
-          }}
-        />
-      ),
-    );
-    expect(screen.getByText(modelStructure.fields[0].name)).toBeInTheDocument();
-    expect(screen.getByText(modelStructure.fields[0].type)).toBeInTheDocument();
-    expect(screen.getByText(modelStructure.fields[1].name)).toBeInTheDocument();
-    expect(screen.getByText(modelStructure.fields[1].type)).toBeInTheDocument();
-  });
-  it("It should open pop up", async () => {
-    render(
-      modelStructure?.fields && (
-        <TableDisplay
-          headers={["Name", "Type", "Action"]}
-          rows={modelStructure.fields}
-          rowKeys={["name", "type", "action"]}
-          dropdownOptions={typesList}
-          addNewField={async ({ userInput, selectedType }) => {
-            if (modelId) {
-              addNewFieldDummy(userInput, selectedType);
-            }
-          }}
-          removeField={async (fieldName) => {
-            if (modelId) {
-              removeFieldFromContentModelDummy(fieldName);
-            }
-          }}
-        />
-      ),
-    );
-    await userEvent.click(
-      screen.getByRole("button", { name: "Add New Field" }),
-    );
-    expect(screen.getByText("Create Field")).toBeInTheDocument();
-    expect(screen.getByText("Choose a type")).toBeInTheDocument();
-  });
-  it("Add a new field", async () => {
+  it("Adding a field", async () => {
     const user = userEvent.setup();
     render(
       modelStructure?.fields && (
@@ -123,11 +70,18 @@ describe("TableDisplay", () => {
         />
       ),
     );
+    // Table should have data
+    expect(screen.getByText(modelStructure.fields[0].name)).toBeInTheDocument();
+    expect(screen.getByText(modelStructure.fields[0].type)).toBeInTheDocument();
+    expect(screen.getByText(modelStructure.fields[1].name)).toBeInTheDocument();
+    expect(screen.getByText(modelStructure.fields[1].type)).toBeInTheDocument();
+    // Pop up should appear
     await userEvent.click(
       screen.getByRole("button", { name: "Add New Field" }),
     );
     expect(screen.getByText("Create Field")).toBeInTheDocument();
     expect(screen.getByText("Choose a type")).toBeInTheDocument();
+    // Create a new field
     await userEvent.click(
       screen.getByRole("button", { name: "Choose a type" }),
     );
@@ -143,5 +97,40 @@ describe("TableDisplay", () => {
       screen.getByRole("button", { name: "Add New Field" }),
     );
     expect(addNewFieldDummy).toHaveBeenCalledTimes(1);
+  });
+  it("Remove a field", async () => {
+    const user = userEvent.setup();
+    render(
+      modelStructure?.fields && (
+        <TableDisplay
+          headers={["Name", "Type", "Action"]}
+          rows={modelStructure.fields}
+          rowKeys={["name", "type", "action"]}
+          dropdownOptions={typesList}
+          addNewField={async ({ userInput, selectedType }) => {
+            if (modelId) {
+              addNewFieldDummy(userInput, selectedType);
+            }
+          }}
+          removeField={async (fieldName) => {
+            if (modelId) {
+              removeFieldFromContentModelDummy(fieldName);
+            }
+          }}
+        />
+      ),
+    );
+    // Table should have data
+    expect(screen.getByText(modelStructure.fields[0].name)).toBeInTheDocument();
+    expect(screen.getByText(modelStructure.fields[0].type)).toBeInTheDocument();
+    expect(screen.getByText(modelStructure.fields[1].name)).toBeInTheDocument();
+    expect(screen.getByText(modelStructure.fields[1].type)).toBeInTheDocument();
+
+    await user.click(
+      within(screen.getByRole("row", { name: /Generic/ })).getByRole("button", {
+        name: "Remove",
+      }),
+    );
+    expect(removeFieldFromContentModelDummy).toHaveBeenCalledTimes(1);
   });
 });
