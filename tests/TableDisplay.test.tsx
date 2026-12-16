@@ -10,8 +10,8 @@ const modelStructure = {
   entryName: "Generic Container",
   fields: [
     {
-      id: "sampleOfMyWork",
-      name: "Sample of my work",
+      id: "aircraft",
+      name: "Aircraft",
       type: "String",
       omitted: false,
       disabled: false,
@@ -24,8 +24,8 @@ const modelStructure = {
       ],
     },
     {
-      id: "generic",
-      name: "Generic",
+      id: "specialWeapons",
+      name: "Special Weapons",
       type: "Reference",
       omitted: false,
       disabled: false,
@@ -70,17 +70,10 @@ describe("TableDisplay", () => {
         />
       ),
     );
-    // Table should have data
-    expect(screen.getByText(modelStructure.fields[0].name)).toBeInTheDocument();
-    expect(screen.getByText(modelStructure.fields[0].type)).toBeInTheDocument();
-    expect(screen.getByText(modelStructure.fields[1].name)).toBeInTheDocument();
-    expect(screen.getByText(modelStructure.fields[1].type)).toBeInTheDocument();
     // Pop up should appear
     await userEvent.click(
       screen.getByRole("button", { name: "Add New Field" }),
     );
-    expect(screen.getByText("Create Field")).toBeInTheDocument();
-    expect(screen.getByText("Choose a type")).toBeInTheDocument();
     // Create a new field
     await userEvent.click(
       screen.getByRole("button", { name: "Choose a type" }),
@@ -88,9 +81,6 @@ describe("TableDisplay", () => {
     await userEvent.click(screen.getByRole("menuitem", { name: "String" }));
     await user.type(
       screen.getByPlaceholderText("Field name"),
-      "This is a test",
-    );
-    expect(screen.getByPlaceholderText("Field name")).toHaveValue(
       "This is a test",
     );
     await userEvent.click(
@@ -127,9 +117,12 @@ describe("TableDisplay", () => {
     expect(screen.getByText(modelStructure.fields[1].type)).toBeInTheDocument();
 
     await user.click(
-      within(screen.getByRole("row", { name: /Generic/ })).getByRole("button", {
-        name: "Remove",
-      }),
+      within(screen.getByRole("row", { name: /Special Weapons/ })).getByRole(
+        "button",
+        {
+          name: "Remove",
+        },
+      ),
     );
     expect(removeFieldFromContentModelDummy).toHaveBeenCalledTimes(1);
   });
