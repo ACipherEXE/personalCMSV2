@@ -8,14 +8,12 @@ import {
 } from "../src/API/MiddlewareAPICalls";
 import { contentPath } from "../src/paths/content-path";
 
-// 1. Replace the API so no real network/Supabase calls happen
 vi.mock("@/API/MiddlewareAPICalls", () => ({
   getContentModels: vi.fn(),
   getContentEntries: vi.fn(),
   createContentEntry: vi.fn(),
 }));
 
-// 2. Keep the real router, but swap useNavigate for a spy
 const navigate = vi.fn();
 vi.mock("react-router-dom", async (importOriginal) => ({
   ...(await importOriginal<typeof import("react-router-dom")>()),
