@@ -6,16 +6,16 @@ beforeEach(() => {
 });
 const modelStructure = [
   {
-    uuid: "tokenContainer",
-    entry_name: "Token Container",
-    last_updated: "May 28, 2026",
-    created_at: "May 28, 2026",
+    uuid: "theYoungYellow",
+    entry_name: "The Young Yellow",
+    last_updated: "March 11, 2015",
+    created_at: "March 11, 2015",
   },
   {
-    uuid: "localizationToken",
-    entry_name: "Localization Token",
-    last_updated: "May 28, 2026",
-    created_at: "May 28, 2026",
+    uuid: "theSkyCrawlersInnocentAces",
+    entry_name: "The Sky Crawlers Innocent Aces",
+    last_updated: "October 16, 2008",
+    created_at: "October 16, 2008",
   },
 ];
 describe("JSONDisplay", () => {
