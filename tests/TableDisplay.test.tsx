@@ -44,32 +44,37 @@ const modelStructure = {
 const modelId = modelStructure.uuid;
 const addNewFieldDummy = vi.fn();
 const removeFieldFromContentModelDummy = vi.fn();
-beforeEach(() => {
-  vi.clearAllMocks();
-});
+
+function renderTableDisplay() {
+  render(
+    modelStructure?.fields && (
+      <TableDisplay
+        headers={["Name", "Type", "Action"]}
+        rows={modelStructure.fields}
+        rowKeys={["name", "type", "action"]}
+        dropdownOptions={typesList}
+        addNewField={async ({ userInput, selectedType }) => {
+          if (modelId) {
+            addNewFieldDummy(userInput, selectedType);
+          }
+        }}
+        removeField={async (fieldName) => {
+          if (modelId) {
+            removeFieldFromContentModelDummy(fieldName);
+          }
+        }}
+      />
+    ),
+  );
+}
+
 describe("TableDisplay", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
   it("Adding a field", async () => {
     const user = userEvent.setup();
-    render(
-      modelStructure?.fields && (
-        <TableDisplay
-          headers={["Name", "Type", "Action"]}
-          rows={modelStructure.fields}
-          rowKeys={["name", "type", "action"]}
-          dropdownOptions={typesList}
-          addNewField={async ({ userInput, selectedType }) => {
-            if (modelId) {
-              addNewFieldDummy(userInput, selectedType);
-            }
-          }}
-          removeField={async (fieldName) => {
-            if (modelId) {
-              removeFieldFromContentModelDummy(fieldName);
-            }
-          }}
-        />
-      ),
-    );
+    renderTableDisplay();
     // Pop up should appear
     await userEvent.click(
       screen.getByRole("button", { name: "Add New Field" }),
@@ -90,26 +95,7 @@ describe("TableDisplay", () => {
   });
   it("Remove a field", async () => {
     const user = userEvent.setup();
-    render(
-      modelStructure?.fields && (
-        <TableDisplay
-          headers={["Name", "Type", "Action"]}
-          rows={modelStructure.fields}
-          rowKeys={["name", "type", "action"]}
-          dropdownOptions={typesList}
-          addNewField={async ({ userInput, selectedType }) => {
-            if (modelId) {
-              addNewFieldDummy(userInput, selectedType);
-            }
-          }}
-          removeField={async (fieldName) => {
-            if (modelId) {
-              removeFieldFromContentModelDummy(fieldName);
-            }
-          }}
-        />
-      ),
-    );
+    renderTableDisplay();
     // Table should have data
     expect(screen.getByText(modelStructure.fields[0].name)).toBeInTheDocument();
     expect(screen.getByText(modelStructure.fields[0].type)).toBeInTheDocument();

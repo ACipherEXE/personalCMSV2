@@ -7,6 +7,12 @@ import {
 import { contentPath } from "../../paths/content-path";
 import { modelPath } from "../../paths/model-paths";
 
+/**
+ * Wrap around the component the children you want to pass and nav bart will appear above
+ * @param children
+ * @returns
+ */
+
 function NavBar({ children }: { children: React.ReactNode }) {
   return (
     <>
