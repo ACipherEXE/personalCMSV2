@@ -6,8 +6,8 @@ import { typesList } from "../src/constants/Types";
 import type { modelInterface } from "../src/interfaces/ModelInterface";
 
 const modelStructure = {
-  uuid: "genericContainer",
-  entryName: "Generic Container",
+  uuid: "pilotContainer",
+  entryName: "pilotContainer",
   fields: [
     {
       id: "aircraft",
@@ -24,8 +24,8 @@ const modelStructure = {
       ],
     },
     {
-      id: "specialWeapons",
-      name: "Special Weapons",
+      id: "pilot",
+      name: "Pilot",
       type: "Reference",
       omitted: false,
       disabled: false,
