@@ -23,6 +23,7 @@ const modelStructure = {
         },
       ],
     },
+
     {
       id: "pilot",
       name: "Pilot",
@@ -103,12 +104,9 @@ describe("TableDisplay", () => {
     expect(screen.getByText(modelStructure.fields[1].type)).toBeInTheDocument();
 
     await user.click(
-      within(screen.getByRole("row", { name: /Special Weapons/ })).getByRole(
-        "button",
-        {
-          name: "Remove",
-        },
-      ),
+      within(screen.getByRole("row", { name: /Pilot/ })).getByRole("button", {
+        name: "Remove",
+      }),
     );
     expect(removeFieldFromContentModelDummy).toHaveBeenCalledTimes(1);
   });
