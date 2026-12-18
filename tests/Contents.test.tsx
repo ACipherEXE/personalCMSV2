@@ -26,7 +26,7 @@ const entries = [
     modelUuid: "ace",
     createdAt: "2026-12-07T22:27:42.675775Z",
     updatedAt: "2026-12-07T22:28:15.892672Z",
-    name: "Galm 1 - Cipher",
+    name: "Galm 1/Cipher",
     modelName: "Ace",
   },
   {
