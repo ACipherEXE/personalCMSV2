@@ -52,7 +52,7 @@ const model = {
     {
       id: "name",
       name: "Name",
-      type: "Symbol",
+      type: "symbol",
       omitted: false,
       disabled: false,
       required: true,

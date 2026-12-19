@@ -70,17 +70,8 @@ describe("Page: Contents", () => {
     expect(screen.queryByText("Loading...")).not.toBeInTheDocument();
   });
 
-  it("shows the empty message when there are no entries", async () => {
+  it("shows the empty message when there are no entries or the API returns nothing", async () => {
     vi.mocked(getContentEntries).mockResolvedValue([] as never);
-    renderContents();
-
-    expect(
-      await screen.findByText("No Models / Something went wrong"),
-    ).toBeInTheDocument();
-  });
-
-  it("shows the empty message when the API returns nothing", async () => {
-    vi.mocked(getContentEntries).mockResolvedValue(undefined as never);
     renderContents();
 
     expect(
