@@ -1,8 +1,4 @@
 import { useEffect, useState } from "react";
-// import {
-//   getSpecificContentEntry,
-//   getSpecificContentModel,
-// } from "../../../API/superBaseAPICalls";
 import {
   getSpecificContentEntry,
   getSpecificContentModel,

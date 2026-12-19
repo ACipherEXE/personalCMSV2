@@ -1,12 +1,10 @@
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   getSpecificContentEntry,
   getSpecificContentModel,
 } from "../src/API/MiddlewareAPICalls";
-import { contentPath } from "../src/paths/content-path";
-import { fields } from "../src/constants/Fields";
 import Content from "../src/components/Pages/Contents/Content";
 vi.mock("@/API/MiddlewareAPICalls", () => ({
   getSpecificContentEntry: vi.fn(),
@@ -20,8 +18,10 @@ vi.mock("react-router-dom", async (importOriginal) => ({
 
 function renderContent() {
   return render(
-    <MemoryRouter>
-      <Content />
+    <MemoryRouter initialEntries={[`/content/${entry.id}`]}>
+      <Routes>
+        <Route path="/content/:entryId" element={<Content />} />
+      </Routes>
     </MemoryRouter>,
   );
 }
@@ -46,12 +46,12 @@ const entry = {
   modelName: "Ace",
 };
 const model = {
-  uuid: "localizationToken",
-  entryName: "Localization Token",
+  uuid: "ace",
+  entryName: "Ace",
   fields: [
     {
-      id: "key",
-      name: "Key",
+      id: "name",
+      name: "Name",
       type: "Symbol",
       omitted: false,
       disabled: false,
@@ -64,8 +64,8 @@ const model = {
       ],
     },
     {
-      id: "string",
-      name: "String",
+      id: "region",
+      name: "Region",
       type: "string",
       omitted: false,
       disabled: false,
@@ -78,9 +78,9 @@ const model = {
       ],
     },
     {
-      id: "componentexample",
-      name: "ComponentExample",
-      type: "Refrence",
+      id: "description",
+      name: "Description",
+      type: "string",
       omitted: false,
       disabled: false,
       required: true,
@@ -95,14 +95,22 @@ const model = {
   createdAt: "2026-05-28T00:00:00Z",
   lastUpdated: "2026-12-07T20:35:37.174469Z",
 };
-beforeEach(() => {
-  vi.clearAllMocks();
-  vi.mocked(getSpecificContentModel).mockResolvedValue(model as never);
-  vi.mocked(getSpecificContentEntry).mockResolvedValue(entry as never);
-});
+
 describe("Page: Content", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(getSpecificContentModel).mockResolvedValue(model as never);
+    vi.mocked(getSpecificContentEntry).mockResolvedValue(entry as never);
+  });
   it("Loading State", () => {
     renderContent();
     expect(screen.getAllByText("Loading...")).toHaveLength(2);
+  });
+  it("fetches the entry by route param, then the model by modelUuid", async () => {
+    renderContent();
+    await screen.findByText(entry.name);
+
+    expect(getSpecificContentEntry).toHaveBeenCalledWith(entry.id);
+    expect(getSpecificContentModel).toHaveBeenCalledWith(entry.modelUuid);
   });
 });
