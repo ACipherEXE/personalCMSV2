@@ -183,7 +183,7 @@ describe("Page: Content", () => {
       "Empty",
     );
   });
-  it("If there is a refrence type then display the refrence component", async () => {
+  it("If there is a refrence type then display the refrence component, then open and see data", async () => {
     renderContent();
     await screen.findByText(entry.name);
     expect(screen.getByText(model.fields[3].name)).toBeInTheDocument();
@@ -191,5 +191,8 @@ describe("Page: Content", () => {
       screen.getByRole("button", { name: "Add a Refrence" }),
     );
     expect(screen.getByText(entritesOfModelType[0].name)).toBeInTheDocument();
+    expect(screen.getByText(entritesOfModelType[1].name)).toBeInTheDocument();
+    expect(screen.getByText(entritesOfModelType[2].name)).toBeInTheDocument();
+    expect(screen.getByText(entritesOfModelType[3].name)).toBeInTheDocument();
   });
 });
