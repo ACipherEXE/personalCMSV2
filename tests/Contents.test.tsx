@@ -62,7 +62,7 @@ describe("Page: Contents", () => {
     expect(screen.getByText("Loading...")).toBeInTheDocument();
   });
 
-  it("renders each entry as a link to its page", async () => {
+  it("Renders each entry as a link to its page", async () => {
     renderContents();
     expect(
       await screen.findByRole("link", { name: "F-15C Eagle" }),
@@ -71,7 +71,7 @@ describe("Page: Contents", () => {
     expect(screen.queryByText("Loading...")).not.toBeInTheDocument();
   });
 
-  it("shows the empty message when there are no entries or the API returns nothing", async () => {
+  it("Shows the empty message when there are no entries or the API returns nothing", async () => {
     vi.mocked(getContentEntries).mockResolvedValue([] as never);
     renderContents();
     expect(
@@ -79,7 +79,7 @@ describe("Page: Contents", () => {
     ).toBeInTheDocument();
   });
 
-  it("loads models and entries once on mount", async () => {
+  it("Loads models and entries once on mount", async () => {
     renderContents();
 
     await screen.findByText("Plane");
