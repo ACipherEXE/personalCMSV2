@@ -7,11 +7,11 @@ import {
   getContentEntriesOfAModel,
 } from "../src/API/MiddlewareAPICalls";
 import Content from "../src/components/Pages/Contents/Content";
-import { languageCodes } from "../src/constants/LanguageCodes";
 import type {
   contentInterface,
   modelInterface,
 } from "../src/interfaces/ModelInterface";
+import userEvent from "@testing-library/user-event";
 vi.mock("@/API/MiddlewareAPICalls", () => ({
   getSpecificContentEntry: vi.fn(),
   getSpecificContentModel: vi.fn(),
@@ -95,20 +95,20 @@ const model = {
         },
       ],
     },
-    // {
-    //   id: "planes",
-    //   name: "Planes",
-    //   type: "reference",
-    //   omitted: false,
-    //   disabled: false,
-    //   required: true,
-    //   localized: false,
-    //   validations: [
-    //     {
-    //       unique: true,
-    //     },
-    //   ],
-    // },
+    {
+      id: "planes",
+      name: "Planes",
+      type: "reference",
+      omitted: false,
+      disabled: false,
+      required: true,
+      localized: false,
+      validations: [
+        {
+          unique: true,
+        },
+      ],
+    },
   ],
   createdAt: "2026-05-28T00:00:00Z",
   lastUpdated: "2026-12-07T20:35:37.174469Z",
@@ -148,11 +148,11 @@ const entritesOfModelType = [
 describe("Page: Content", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(getSpecificContentModel).mockResolvedValue(model as never);
-    vi.mocked(getSpecificContentEntry).mockResolvedValue(entry as never);
-    // vi.mocked(getSpecificContentEntry).mockResolvedValue(
-    //   entritesOfModelType as never,
-    // );
+    vi.mocked(getSpecificContentModel).mockResolvedValue(model);
+    vi.mocked(getSpecificContentEntry).mockResolvedValue(entry);
+    vi.mocked(getContentEntriesOfAModel).mockResolvedValue(
+      entritesOfModelType as never,
+    );
   });
   it("Loading State", () => {
     renderContent();
@@ -176,9 +176,9 @@ describe("Page: Content", () => {
     renderContent();
     await screen.findByText(entry.name);
 
-    expect(screen.getByLabelText("Name")).toHaveValue("Cipher");
-    expect(screen.getByLabelText("Region")).toHaveValue("Ustio");
-    expect(screen.getByLabelText("Description")).toHaveAttribute(
+    expect(screen.getByLabelText(model.fields[0].name)).toHaveValue("Cipher");
+    expect(screen.getByLabelText(model.fields[1].name)).toHaveValue("Ustio");
+    expect(screen.getByLabelText(model.fields[2].name)).toHaveAttribute(
       "placeholder",
       "Empty",
     );
@@ -186,12 +186,10 @@ describe("Page: Content", () => {
   it("If there is a refrence type then display the refrence component", async () => {
     renderContent();
     await screen.findByText(entry.name);
-
-    expect(screen.getByLabelText("Name")).toHaveValue("Cipher");
-    expect(screen.getByLabelText("Region")).toHaveValue("Ustio");
-    expect(screen.getByLabelText("Description")).toHaveAttribute(
-      "placeholder",
-      "Empty",
+    expect(screen.getByText(model.fields[3].name)).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Add a Refrence" }),
     );
+    expect(screen.getByText(entritesOfModelType[0].name)).toBeInTheDocument();
   });
 });

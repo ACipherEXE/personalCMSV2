@@ -142,6 +142,7 @@ function RefrenceContainer({
                             <TableRow key={entrie.id}>
                               <TableCell>
                                 <div
+                                  id={`field-${modelName}`}
                                   onClick={() => addToRefrenceList(entrie)}
                                   className="text-blue-500 font-bold hover:text-blue-700 text-lg"
                                 >
