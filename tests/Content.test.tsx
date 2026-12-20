@@ -45,6 +45,15 @@ const entry = {
       "en-US": "Ustio",
     },
     description: {},
+    planes: {
+      "en-US": [
+        {
+          id: "01a15570-b45c-75c9-b031-de80a046660e",
+          entryName: "F-15C Eagle",
+          fieldName: "f15CEagle",
+        },
+      ],
+    },
   },
   name: "Galm 1/Cipher",
   modelName: "Ace",
@@ -187,10 +196,10 @@ describe("Page: Content", () => {
     renderContent();
     await screen.findByText(entry.name);
     expect(screen.getByText(model.fields[3].name)).toBeInTheDocument();
+    expect(screen.getByText(entritesOfModelType[0].name)).toBeInTheDocument();
     await userEvent.click(
       screen.getByRole("button", { name: "Add a Refrence" }),
     );
-    expect(screen.getByText(entritesOfModelType[0].name)).toBeInTheDocument();
     expect(screen.getByText(entritesOfModelType[1].name)).toBeInTheDocument();
     expect(screen.getByText(entritesOfModelType[2].name)).toBeInTheDocument();
     expect(screen.getByText(entritesOfModelType[3].name)).toBeInTheDocument();
