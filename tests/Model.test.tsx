@@ -19,8 +19,8 @@ const model = {
   entryName: "Ace",
   fields: [
     {
-      id: "name",
-      name: "Name",
+      id: "aceName",
+      name: "Ace Name",
       type: "symbol",
       omitted: false,
       disabled: false,
@@ -96,5 +96,14 @@ describe("Page: Model", () => {
   it("Loading State", () => {
     renderModel();
     expect(screen.getAllByText("Loading...")).toHaveLength(2);
+  });
+  it("Builds the model structure in the editor", async () => {
+    renderModel();
+    expect(await screen.findByText(model.entryName)).toBeInTheDocument();
+    expect(screen.getByText(model.fields[0].name)).toBeInTheDocument();
+    expect(screen.getByText(model.fields[1].name)).toBeInTheDocument();
+    expect(screen.getByText(model.fields[2].name)).toBeInTheDocument();
+    expect(screen.getByText("JSON structure")).toBeInTheDocument();
+    expect(screen.getByText("← Back")).toBeInTheDocument();
   });
 });
