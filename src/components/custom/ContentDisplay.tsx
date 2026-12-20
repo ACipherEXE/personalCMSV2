@@ -87,7 +87,11 @@ function ContentDisplay({
           <>
             <TableRow key={i}>
               <>
-                <TableCell key={row[fields.name]}>{row[fields.name]}</TableCell>
+                <TableCell key={row[fields.name]}>
+                  <label htmlFor={`field-${row[fields.name]}`}>
+                    {row[fields.name]}
+                  </label>
+                </TableCell>
               </>
             </TableRow>
             {row.type.toLowerCase() === types.reference ? (
@@ -107,6 +111,7 @@ function ContentDisplay({
               />
             ) : (
               <Input
+                id={`field-${row[fields.name]}`}
                 className="bg-black text-white border-white/20 placeholder:text-white/40 focus-visible:ring-white/40"
                 placeholder={"Empty"}
                 defaultValue={

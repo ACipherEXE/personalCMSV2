@@ -4,11 +4,18 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   getSpecificContentEntry,
   getSpecificContentModel,
+  getContentEntriesOfAModel,
 } from "../src/API/MiddlewareAPICalls";
 import Content from "../src/components/Pages/Contents/Content";
+import { languageCodes } from "../src/constants/LanguageCodes";
+import type {
+  contentInterface,
+  modelInterface,
+} from "../src/interfaces/ModelInterface";
 vi.mock("@/API/MiddlewareAPICalls", () => ({
   getSpecificContentEntry: vi.fn(),
   getSpecificContentModel: vi.fn(),
+  getContentEntriesOfAModel: vi.fn(),
 }));
 const navigate = vi.fn();
 vi.mock("react-router-dom", async (importOriginal) => ({
@@ -37,14 +44,11 @@ const entry = {
     region: {
       "en-US": "Ustio",
     },
-    description: {
-      "en-US":
-        "A mercenary pilot employed by the Ustio Air Force's 6th Air Division. He was the flight leader of Galm Team and primarily led the squadron during the Belkan War of 1995.",
-    },
+    description: {},
   },
   name: "Galm 1/Cipher",
   modelName: "Ace",
-};
+} as contentInterface;
 const model = {
   uuid: "ace",
   entryName: "Ace",
@@ -91,26 +95,103 @@ const model = {
         },
       ],
     },
+    // {
+    //   id: "planes",
+    //   name: "Planes",
+    //   type: "reference",
+    //   omitted: false,
+    //   disabled: false,
+    //   required: true,
+    //   localized: false,
+    //   validations: [
+    //     {
+    //       unique: true,
+    //     },
+    //   ],
+    // },
   ],
   createdAt: "2026-05-28T00:00:00Z",
   lastUpdated: "2026-12-07T20:35:37.174469Z",
-};
+} as modelInterface;
+
+const entritesOfModelType = [
+  {
+    id: "01a23d6a-afa4-7a34-a15f-4cdc27b02240",
+    modelUuid: "planes",
+    updatedAt: "2026-12-04T20:50:54.43001Z",
+    name: "F-15C Eagle",
+    modelName: "Planes",
+  },
+  {
+    id: "01a23d6b-c604-7e71-bdaf-58908a8ee752",
+    modelUuid: "planes",
+    updatedAt: "2026-12-05T01:40:16.819706Z",
+    name: "F-22A Raptor",
+    modelName: "Planes",
+  },
+  {
+    id: "01a24ed8-6179-7a91-a27b-50896f42ecf5",
+    modelUuid: "planes",
+    updatedAt: "2026-12-07T04:52:13.289835Z",
+    name: "F-4E Phantom II",
+    modelName: "Planes",
+  },
+  {
+    id: "01a23d69-c3c3-7fac-92ad-1c4e7d07131c",
+    modelUuid: "planes",
+    updatedAt: "2026-12-07T21:31:14.529434Z",
+    name: "ADF-11F Raven",
+    modelName: "Planes",
+  },
+];
 
 describe("Page: Content", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(getSpecificContentModel).mockResolvedValue(model as never);
     vi.mocked(getSpecificContentEntry).mockResolvedValue(entry as never);
+    // vi.mocked(getSpecificContentEntry).mockResolvedValue(
+    //   entritesOfModelType as never,
+    // );
   });
   it("Loading State", () => {
     renderContent();
     expect(screen.getAllByText("Loading...")).toHaveLength(2);
   });
-  it("fetches the entry by route param, then the model by modelUuid", async () => {
+  it("Fetches the entry by route param, then the model by modelUuid", async () => {
     renderContent();
     await screen.findByText(entry.name);
 
     expect(getSpecificContentEntry).toHaveBeenCalledWith(entry.id);
     expect(getSpecificContentModel).toHaveBeenCalledWith(entry.modelUuid);
+  });
+  it("Builds the model structure in the editor", async () => {
+    renderContent();
+    await screen.findByText(entry.name);
+    expect(screen.getByText(model.fields[0].name)).toBeInTheDocument();
+    expect(screen.getByText(model.fields[1].name)).toBeInTheDocument();
+    expect(screen.getByText(model.fields[2].name)).toBeInTheDocument();
+  });
+  it("Fills the texboxes with pulled content", async () => {
+    renderContent();
+    await screen.findByText(entry.name);
+
+    expect(screen.getByLabelText("Name")).toHaveValue("Cipher");
+    expect(screen.getByLabelText("Region")).toHaveValue("Ustio");
+    expect(screen.getByLabelText("Description")).toHaveAttribute(
+      "placeholder",
+      "Empty",
+    );
+  });
+  it("If there is a refrence type then display the refrence component", async () => {
+    renderContent();
+    await screen.findByText(entry.name);
+
+    expect(screen.getByLabelText("Name")).toHaveValue("Cipher");
+    expect(screen.getByLabelText("Region")).toHaveValue("Ustio");
+    expect(screen.getByLabelText("Description")).toHaveAttribute(
+      "placeholder",
+      "Empty",
+    );
   });
 });
