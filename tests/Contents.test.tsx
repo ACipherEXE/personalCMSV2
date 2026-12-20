@@ -46,22 +46,23 @@ function renderContents() {
     </MemoryRouter>,
   );
 }
-beforeEach(() => {
-  vi.clearAllMocks();
-  vi.mocked(getContentModels).mockResolvedValue([
-    { entryName: "Reference", uuid: "m1" },
-  ] as never);
-});
+
 describe("Page: Contents", () => {
-  it("Loading State", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(getContentModels).mockResolvedValue([
+      { entryName: "Plane", uuid: "plane" },
+      { entryName: "Ace", uuid: "ace" },
+    ] as never);
     vi.mocked(getContentEntries).mockResolvedValue(entries as never);
+  });
+  it("Loading State", () => {
     renderContents();
 
     expect(screen.getByText("Loading...")).toBeInTheDocument();
   });
 
   it("renders each entry as a link to its page", async () => {
-    vi.mocked(getContentEntries).mockResolvedValue(entries as never);
     renderContents();
     expect(
       await screen.findByRole("link", { name: "F-15C Eagle" }),
@@ -73,14 +74,12 @@ describe("Page: Contents", () => {
   it("shows the empty message when there are no entries or the API returns nothing", async () => {
     vi.mocked(getContentEntries).mockResolvedValue([] as never);
     renderContents();
-
     expect(
       await screen.findByText("No Models / Something went wrong"),
     ).toBeInTheDocument();
   });
 
   it("loads models and entries once on mount", async () => {
-    vi.mocked(getContentEntries).mockResolvedValue(entries as never);
     renderContents();
 
     await screen.findByText("Plane");
