@@ -1,5 +1,5 @@
 # personalCMSV2
-An open-source CMS (Not finished)
+An open-source headless CMS (Not finished)
 - A video demo of the project: https://www.youtube.com/watch?v=9Y4BNF7kEQI
 - All work is subject to change, and the database structure as well. 
 
@@ -20,19 +20,21 @@ An open-source CMS (Not finished)
 # What is needed?
 
 - Node 24 LTS
-- Docker
-- Supabase
+- Visual Studio - For middleware
+- Visual Studio Code - For this project
+- Postgres - For the database
 
 # How to set up?
 
+- Set up the Postgres database with the files provided in this project using import.
+- Run the middleware that will talk to the database and this project.
+
 In a terminal in the project folder do the following.
 
-- Open Docker
 - npm install
-- npm install -D supabase
-- npx supabase init
-- npx supabase start
+- npm run dev
 
+// In progress.
 This should make the terminal spit out some useful info. Copy and paste it on a note.
 
 - Go to the API folder and replace the SUPABASE_URL with the localhost it spit out.
