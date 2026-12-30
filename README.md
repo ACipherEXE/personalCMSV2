@@ -22,7 +22,7 @@ An open-source headless CMS (Not finished)
 # What is needed?
 
 - Node 24 LTS
-- Visual Studio - For middleware
+- Visual Studio - For middleware Link: https://github.com/ACipherEXE/personalCMSV2_NET_API
 - Visual Studio Code - For this project
 - Postgres - For the database
 
