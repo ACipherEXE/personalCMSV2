@@ -3,7 +3,8 @@ An open-source headless CMS (Not finished)
 - A video demo of the project: https://www.youtube.com/watch?v=9Y4BNF7kEQI
 - All work is subject to change, and the database structure as well. 
 
-<img width="821" height="737" alt="image" src="https://github.com/user-attachments/assets/e60d9eeb-6ac3-494a-99a8-be38af938568" />
+
+<img width="792" height="1060" alt="personalCMSV2 drawio" src="https://github.com/user-attachments/assets/19eb589c-e8f4-4b60-bd59-da27dc0c5a6d" />
 
 
 <img width="1361" height="1020" alt="image" src="https://github.com/user-attachments/assets/86427979-a7c4-454f-99d3-bb831943fff3" />
