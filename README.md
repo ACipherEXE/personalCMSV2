@@ -4,7 +4,8 @@ An open-source headless CMS (Not finished)
 - All work is subject to change, and the database structure as well. 
 
 
-<img width="792" height="1060" alt="personalCMSV2 drawio" src="https://github.com/user-attachments/assets/19eb589c-e8f4-4b60-bd59-da27dc0c5a6d" />
+<img width="792" height="1110" alt="personalCMSV2 drawio (1)" src="https://github.com/user-attachments/assets/4bb86188-625c-4f79-800c-9a12ee1e9e41" />
+
 
 
 <img width="1361" height="1020" alt="image" src="https://github.com/user-attachments/assets/86427979-a7c4-454f-99d3-bb831943fff3" />
